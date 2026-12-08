@@ -8,7 +8,8 @@
     "test:local": "tsx scripts/test-local.ts",
     "live:local": "tsx scripts/start-local-live.ts",
     "deploy:devnet": "tsx scripts/deploy-and-verify.ts",
-    "sweep:hardware": "tsx scripts/sweep-to-hardware.ts"
+    "sweep:hardware": "tsx scripts/sweep-to-hardware.ts",
+    "airdrop:friends": "tsx scripts/airdrop-friends.ts"
   },
   "dependencies": {
     "@solana/spl-token": "^0.4.9",
