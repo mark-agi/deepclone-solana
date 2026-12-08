@@ -1,7 +1,7 @@
 # DeepClone Solana (`$DCLONE`) — Implementation Plan
 
 1. **Scaffold project & git hygiene**:
-   - Initialize `/Users/mark/.gemini/antigravity/scratch/deepclone-solana/` with `.gitignore` (excluding `.keys/`, `target/`, `node_modules/`, `test-ledger/`).
+   - Initialize `deepclone-solana/` with `.gitignore` (excluding `.keys/`, `target/`, `node_modules/`, `test-ledger/`).
 2. **Build Native Solana Rust Program (`program/`)**:
    - Implement `error.rs`, `math.rs` (with thorough Rust `#[cfg(test)]` unit tests covering halving convergence to ≤ 2M, floor enforcement so supply never reaches 0, and `x*y=k` rounding safety), `state.rs`, `instruction.rs`, `processor.rs`, `lib.rs`.
    - Verify `cargo test` passes 100% and `cargo-build-sbf` produces `target/deploy/deepclone_factory.so`.

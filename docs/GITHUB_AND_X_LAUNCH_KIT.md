@@ -1,89 +1,81 @@
-# MyDeepClone (`$DCLONE`) — GitHub & X (Twitter) 5 分钟开号与官宣发布包 (v1.1)
+# MyDeepClone (`$DCLONE`) — GitHub & X (Twitter) Launch Playbook (v1.2)
 
 ---
 
-## 一、5 分钟创建官方 GitHub & X 账号清单（直接复制粘贴）
+## 一、官方 X (Twitter) 账号设置清单（明天直接复制粘贴）
 
-### 1. X (Twitter) 官号设置
 - **显示名称（Display Name）**：`MyDeepClone ∞ ($DCLONE)`
 - **推荐账号 ID（Handle）**：`@mydeepclone`（如已占用备选 `@mydeepclone_ai` / `@deepclone_sol`）
-- **头像（Avatar）**：上传 [mydeepclone-logo-1024.png](file:///Users/mark/.gemini/antigravity/scratch/deepclone-solana/assets/mydeepclone-logo-1024.png)
-- **横幅封面（Banner）**：上传 [identity-orbit-hero.png](file:///Users/mark/.gemini/antigravity/scratch/deepclone-solana/assets/visuals/identity-orbit-hero.png)
+- **头像（Avatar）**：上传 [`assets/mydeepclone-logo-1024.png`](../assets/mydeepclone-logo-1024.png)
+- **横幅封面（Banner）**：上传 [`assets/visuals/identity-orbit-hero.png`](../assets/visuals/identity-orbit-hero.png)
 - **英文简介（Bio，160 字内精准直击）**：
-  > Bitcoin-grade scarcity meets persistent AI Clones on @solana ∞ | 21M hard cap · 50% 4-Yr BTC Halving Lock · Permanent 50% OFF frontier models (Claude/Gemini) on mydeepclone.com
+  > Bitcoin-grade scarcity anchored to $10B AI compute on @solana ∞ | 21M cap · 50% 4-Yr BTC Lock · 5%→1% Burn · Permanent 50% OFF Claude/Gemini on mydeepclone.com
 - **官网链接（Website）**：`https://mydeepclone.com`
-
-### 2. GitHub 开源组织 / 仓库设置
-- **推荐仓库名**：`mydeepclone/deepclone-solana`（或挂在你个人账号下 `deepclone-solana`）
-- **Description**：`MyDeepClone Protocol ($DCLONE) on Solana — 21M BTC-grade hard cap, 50% 4-Yr Halving Lock PDA, Self-Destruct Burn + 10% Supply Floor, Permanent 50% Off Frontier AI Clones`
-- **Topics 标签**：`solana`, `rust`, `spl-token`, `ai-agents`, `digital-clone`, `bitcoin-halving`, `web3`
-- **一键推送命令（建好空仓库后贴进终端执行）**：
-  ```bash
-  cd /Users/mark/.gemini/antigravity/scratch/deepclone-solana
-  git remote add origin https://github.com/<你的GitHub账号>/deepclone-solana.git
-  git push -u origin main
-  ```
+- **已上线 GitHub 开源仓库**：`https://github.com/mark-agi/deepclone-solana`
+- **已上线公网交互工作台**：`https://mark-agi.github.io/deepclone-solana/`
 
 ---
 
-## 二、X (Twitter) 英文全球官宣主串推（v1.1 · 含前沿模型升级 & 每日免费领取 & 5%→1% 自毁）
+## 二、X (Twitter) 英文全球官宣主串推（v1.2 · 百亿美金 Anthropic 算力锚定版）
 
 ### Tweet 1 (Pinned Hook · 配 `mydeepclone-logo-1024.png` + `identity-orbit-hero.png`)
 > Introducing **MyDeepClone Protocol (`$DCLONE`)** on @solana ∞
 >
-> Talk to 20+ AI Clones powered by frontier models (Claude, Gemini & our multi-turn persona engine) at **permanent 50% OFF** — no monthly membership wall.
+> Talk to 20+ AI Clones powered by frontier models (Anthropic Claude, Google Gemini & our multi-turn persona engine) at **permanent 50% OFF** — no monthly membership wall.
 >
 > • **21,000,000 hard cap** (`Mint=None`, `Freeze=None`)
-> • **50% locked in a 4-Year BTC Halving Vault PDA**
-> • **Programmed Self-Destruct Burn + 5%→1% Milestone Bonus Burn**
-> • **10% unburnable supply floor (`2.1M`)**
+> • **50% locked in a 4-Year BTC Halving Vault PDA** (NOT burned)
+> • **Anchored to $10B Anthropic-scale API compute** (`0.001575 $DCLONE` burned per `$1` API usage)
+> • **Exact 15-cycle `5% → +1%` Milestone Burn** down to an unburnable **10% (`2.1M`) floor**
 >
-> Daily early-user claim pool + full open-source Rust contract & Whitepaper v1.1 🧵👇
+> Full open-source Rust SBF v3 code, Whitepaper v1.2 & opt-in Devnet trial claim 🧵👇
 
-### Tweet 2 (Forward-Upgrading Frontier Intelligence · 为什么用户愿意长期持有)
+### Tweet 2 (Forward-Upgrading Frontier Intelligence)
 > 2/ Why is `$DCLONE` built to be held, not flipped?
 >
-> Today, `$DCLONE` unlocks discounted access to today's frontier AI models on https://mydeepclone.com.
-> Tomorrow, as underlying models upgrade to next-gen intelligence, the **exact same `$DCLONE` unlocks stronger intelligence**—at **permanent 50% off standard USDC rates** with **zero monthly subscription required**.
+> Today, `$DCLONE` unlocks permanent 50%-off access to today's frontier models on https://mydeepclone.com.
+> Tomorrow, as underlying models upgrade to stronger next-gen intelligence, the **exact same `$DCLONE` automatically unlocks stronger intelligence**—with **zero monthly subscription required**.
 
-### Tweet 3 (Clear Scarcity Math: 50% BTC Lock + Self-Destruct + 5%→1% Milestone Burn)
-> 3/ Bitcoin-grade scarcity enforced in native Rust SBF code (not promises):
+### Tweet 3 ($10B Anthropic API Anchor + 15-Cycle Mathematical Closure)
+> 3/ Bitcoin-grade scarcity engineered so early traffic can NEVER cheaply drain supply:
 >
-> 🔒 **50% (`10.5M`)** locked in a private-keyless **4-Year BTC Halving Vault PDA** (`50% → 25% → 12.5%…`)
-> 🔥 **Self-Destruct Burn**: Every AI chat & model creation executes real on-chain `SPL::Burn`
-> 💥 **Milestone Bonus Burn**: Every `5%` (`1.05M`) burned triggers an extra `1%` (`210k`) on-chain burn event
-> 🛡️ **Hard 10% Supply Floor (`2.1M`)**: Can NEVER burn to zero
+> 🔒 **50% (`10.5M`)** locked in a private-keyless **4-Year BTC Halving Vault PDA**
+> 🔥 **Compute-Anchored Burn**: `0.001575 $DCLONE` burned per `$1.00` Anthropic API retail compute (~`0.0000315` per standard deep conversation — **500B conversations / $10B real compute** to reach the floor!)
+> 💥 **Exact 15-Cycle `5% → +1%` Burn**: `15 × (5% usage + 1% milestone reserve) = 90%` (`18.9M`)
+> 🛡️ **Hard 10% Floor (`2.1M`)**: Enforced in Rust — can NEVER burn to zero
 
-### Tweet 4 (Daily Public Airdrop Claim Pool + Transparent 50/30/10/10 Allocation)
-> 4/ Want to try frontier AI clones at 50% off for free first?
+### Tweet 4 (Opt-In Early Trial Claim + Transparent 50/30/10/10 Allocation)
+> 4/ Zero spam. No unsolicited airdrops.
 >
-> We allocated **10% (`2,100,000 $DCLONE`)** to our **Early Airdrop & Daily Public Claim Pool** (`5,000 $DCLONE/day` global cap for verified compliant users + direct drops to early creators).
+> Friends & compliant early builders can voluntarily request a small **`50 $DCLONE` Devnet trial pack** right on GitHub:
+> 👉 https://github.com/mark-agi/deepclone-solana/blob/main/CLAIM_AIRDROP.md
 >
-> Full Mainnet Target Allocation:
-> • `50%` 4-Year BTC Halving Vault PDA
+> Target Mainnet Allocation:
+> • `50%` 4-Year BTC Halving Vault PDA (includes 15% milestone burn reserve)
 > • `30%` Public DEX Liquidity Pool (Raydium/Meteora, LP locked)
-> • `10%` Founder Long-Term Lock
-> • `10%` Early Daily Claim & Creator Airdrop Pool
+> • `10%` Founder Long-Term Lock (hardware wallet)
+> • `10%` Opt-In Early Trial & Creator Reserve
 
-### Tweet 5 (Live Website, GitHub, Whitepaper & Devnet Proofs)
-> 5/ Verify everything yourself — full code, Whitepaper v1.1 & Security Self-Audit are live:
+### Tweet 5 (Live Website, GitHub, Interactive Workbench & Devnet Proofs)
+> 5/ Verify everything yourself — open-source Rust contract, Whitepaper v1.2 & live Devnet Workbench:
 >
-> 🌐 Product Website: https://mydeepclone.com
-> 💻 Open-Source GitHub & Whitepaper v1.1: `<YOUR_GITHUB_REPO_URL>`
-> 🔍 Solana Devnet Program: `FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273`
-> 🪙 Metaplex Immutable Mint (`MyDeepClone`): `CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2`
+> 🌐 Platform: https://mydeepclone.com
+> 💻 GitHub & Whitepaper v1.2: https://github.com/mark-agi/deepclone-solana
+> 🕹️ Live Devnet Workbench: https://mark-agi.github.io/deepclone-solana/
+> 🔍 Devnet Program (SBPF v3): `FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273`
+> 🪙 Metaplex Immutable Token (`MyDeepClone`): `CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2`
 >
-> *Phase 1 focuses 100% liquidity on flagship `$DCLONE` on Solana DEXs before Phase 2 authorized per-clone tokens. Utility discount token for compliant jurisdictions only; unavailable in Mainland China & restricted regions. Not financial advice.*
+> *Utility discount token for compliant jurisdictions only; unavailable in Mainland China & restricted regions. Not financial advice.*
 
 ---
 
-## 三、中文海外社区简洁官宣稿（v1.1）
+## 三、中文海外社区简洁官宣稿（v1.2）
 
-> **MyDeepClone (`$DCLONE`) 白皮书 v1.1 与开源合约正式发布 ∞**
+> **MyDeepClone (`$DCLONE`) 白皮书 v1.2 与开源协议正式发布 ∞**
 >
-> 用 `$DCLONE` 永久 **5 折** 体验 **Claude / Gemini** 等一线前沿模型与 `mydeepclone.com` 20+ 公开 AI 克隆体，**无视月卡会员限制**！
-> - **前沿智能持续升级调用权**：今天买到的调用权，随底层模型升级无缝畅享更强未来智能；
-> - **比特币级硬稀缺**：2,100 万硬顶、`Mint/Freeze` 永久销毁、`50%` 参照 BTC 4 年减半锁仓（非销毁）、对话与建模型实时链上自毁、每烧 `5%` 额外触发 `1%` 里程碑销毁 + `10%` 防烧光绝对地板；
-> - **每日公开免费领体验币**：预留 `10%`（210 万枚）用于每日公开限量领取与早期朋友/创作者空投，让你零门槛先爽用前沿模型。
+> 用 `$DCLONE` 永久 **5 折** 体验 **Anthropic Claude / Google Gemini** 前沿大模型与 `mydeepclone.com` 20+ 公开 AI 克隆体，**无视月卡会员限制**！
+> - **100 亿美金 Anthropic 算力销毁总锚**：每消耗 `$1` 官方 API 算力永久销毁 `0.001575 $DCLONE`（标准深度对话约 `0.0000315` 枚），必须跑出实打实的百亿美金真实 AI 算力消费才会逼近 `10%` 底仓；
+> - **`5% → +1%` 精准 15 轮闭环 + `10%` 防烧光地板**：2,100 万硬顶、`Mint/Freeze` 永久销毁、`50%` 参照 BTC 4 年减半锁仓（非销毁）、每累计真实烧满 `5%` 追加销毁 `1%`，15 轮严丝合缝止步于 `210 万` 防烧光硬地板；
+> - **克制自助领体验币**：绝不乱空投，欢迎好友与早期体验者前往 GitHub 自愿自助领取 Devnet 体验包。
 >
-> 官网：https://mydeepclone.com ｜ 开源仓库与白皮书 v1.1 已公开（当前为 Solana Devnet 公开技术预览，仅限海外合规地区开放钱包功能）。
+> 官网：https://mydeepclone.com ｜ 开源仓库：https://github.com/mark-agi/deepclone-solana ｜ 公网工作台：https://mark-agi.github.io/deepclone-solana/

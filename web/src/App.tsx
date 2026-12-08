@@ -506,7 +506,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <img
-            src="/mydeepclone-logo.png"
+            src="./mydeepclone-logo.png"
             alt="MyDeepClone ($DCLONE)"
             style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover" }}
           />
@@ -734,7 +734,7 @@ export default function App() {
         </button>
         <button className={`tab ${tab === "whitepaper" ? "active" : ""}`} onClick={() => setTab("whitepaper")}>
           <ShieldCheck size={14} style={{ verticalAlign: -2, marginRight: 6 }} />
-          白皮书 v1.1 &amp; 官网实景展厅
+          白皮书 v1.2 &amp; 百亿算力锚定展厅
         </button>
       </div>
 
@@ -1086,23 +1086,23 @@ export default function App() {
         </div>
       )}
 
-      {/* TAB 4: WHITEPAPER v1.1 & OFFICIAL VISUAL SHOWCASE */}
+      {/* TAB 4: WHITEPAPER v1.2 & OFFICIAL VISUAL SHOWCASE */}
       {tab === "whitepaper" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div className="grid-2">
             <div className="card">
               <div className="card-title">
-                <span>MyDeepClone ($DCLONE) 官方白皮书 v1.1 核心机制</span>
+                <span>MyDeepClone ($DCLONE) 官方白皮书 v1.2 · 百亿美金算力总锚</span>
                 <span className="pill amber">50 / 30 / 10 / 10</span>
               </div>
               <div style={{ display: "flex", gap: 16, alignItems: "center", marginBottom: 16 }}>
                 <img
-                  src="/mydeepclone-logo.png"
+                  src="./mydeepclone-logo.png"
                   alt="MyDeepClone Official ∞ Logo"
                   style={{ width: 84, height: 84, borderRadius: "50%", border: "1px solid rgba(56,189,248,0.4)" }}
                 />
                 <div>
-                  <div style={{ fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 10 }}>
+                  <div style={{ fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                     <span>MyDeepClone ($DCLONE)</span>
                     <a
                       className="link mono"
@@ -1113,11 +1113,21 @@ export default function App() {
                     >
                       mydeepclone.com <ExternalLink size={12} />
                     </a>
+                    <a
+                      className="link mono"
+                      style={{ fontSize: 12 }}
+                      href="https://github.com/mark-agi/deepclone-solana/blob/main/CLAIM_AIRDROP.md"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      自助领取 Devnet 体验币 <ExternalLink size={12} />
+                    </a>
                   </div>
                   <div className="muted" style={{ marginTop: 4, lineHeight: 1.55 }}>
-                    与前沿智慧对话的机会随时间越来越稀缺。$DCLONE 以比特币级 21,000,000 硬顶、
-                    <strong>前沿模型代际持续升级调用权</strong>（覆盖 Claude / Gemini 及未来更强模型）与程序化链上自毁通缩，
-                    赋能合规区永久 5 折体验、免会员直聊 20+ 公开克隆体与每日限额公开空投领取。
+                    与顶级智慧对话的机会随时间越来越稀缺。$DCLONE 以比特币级 21,000,000 硬顶、
+                    <strong>100 亿美金 Anthropic API 算力消耗锚定</strong> 与
+                    <strong>前沿模型代际持续升级调用权</strong>（Claude / Gemini 持续免费升级），
+                    赋能合规区永久 5 折体验与免会员直聊 20+ 公开克隆体。
                   </div>
                 </div>
               </div>
@@ -1134,7 +1144,7 @@ export default function App() {
                 <span className="mono">2,100,000 $DCLONE</span>
               </div>
               <div className="split-row">
-                <span>10% · 每日限额公开领取 &amp; 好友/创作者体验空投池</span>
+                <span>10% · GitHub 自助小额领取 &amp; 早期体验预留池（绝不乱空投）</span>
                 <span className="mono" style={{ color: "#6ee7b7" }}>2,100,000 $DCLONE</span>
               </div>
               <div
@@ -1145,22 +1155,22 @@ export default function App() {
                   background: "rgba(251,113,133,0.08)",
                   border: "1px solid rgba(251,113,133,0.28)",
                   fontSize: 12,
-                  lineHeight: 1.6,
+                  lineHeight: 1.65,
                 }}
               >
-                <strong style={{ color: "#fda4af" }}>v1.1 三重防线通缩自毁机制（澄清：无 50% 自毁）：</strong>
+                <strong style={{ color: "#fda4af" }}>v1.2 百亿美金算力总锚 × 15 轮精准闭环自毁（澄清：无 50% 自毁）：</strong>
                 <br />
-                ① <strong>每次对话 &amp; 每次建模型实时自毁</strong>：调用支付与建模型均触发链上 SPL Burn；
+                ① <strong>Anthropic API 100 亿美金总锚</strong>：每消耗 $1.00 官方 API 算力（用户 5 折实付 $0.50）永久销毁 <code>0.001575 $DCLONE</code>（标准深度对话约 <code>0.0000315</code> 枚，需 5,000 亿次对话才烧到底仓）；
                 <br />
-                ② <strong>5% → +1% 里程碑加速销毁</strong>：每累计真实销毁总量 5%（105 万枚），额外触发销毁 1%（21 万枚）；
+                ② <strong>5% → +1% 恰好 15 轮收口</strong>：真实对话每累计烧掉 5%（105 万枚），专项储备追加销毁 1%（21 万枚），15 轮合计 75%+15%=90%（1,890 万枚），零余数精准收口；
                 <br />
-                ③ <strong>10% 防烧光硬地板（2,100,000 枚）</strong>：合约代码强制兜底，永不烧空。
+                ③ <strong>10% 防烧光硬地板（2,100,000 枚）</strong>：代码锁底永不烧空；智能体发布保持应用层弹性（早期可免费创建）。
               </div>
             </div>
 
             <div className="card">
               <div className="card-title">
-                <span>Metaplex 不可篡改命名 &amp; 合规两阶段路线图</span>
+                <span>Metaplex 不可篡改命名 · 两层治理 &amp; 开源入口</span>
               </div>
               {DEPLOYMENT.metaplexBrandedMint && (
                 <div className="stat-box" style={{ marginBottom: 14 }}>
@@ -1170,7 +1180,7 @@ export default function App() {
                     <strong>{DEPLOYMENT.metaplexBrandedMint.symbol}</strong> · Mutable:{" "}
                     <strong style={{ color: "#6ee7b7" }}>false (永久锁定)</strong>
                   </div>
-                  <div style={{ marginTop: 8 }}>
+                  <div style={{ marginTop: 8, display: "flex", gap: 14, flexWrap: "wrap" }}>
                     <a
                       className="link mono"
                       style={{ fontSize: 12 }}
@@ -1178,7 +1188,16 @@ export default function App() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Solscan 查看 MyDeepClone ($DCLONE) 命名实链 <ExternalLink size={12} />
+                      Solscan 命名实链 <ExternalLink size={12} />
+                    </a>
+                    <a
+                      className="link mono"
+                      style={{ fontSize: 12 }}
+                      href="https://github.com/mark-agi/deepclone-solana"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub 开源仓库 <ExternalLink size={12} />
                     </a>
                   </div>
                 </div>
@@ -1190,20 +1209,27 @@ export default function App() {
                 </a>
               </div>
               <div className="split-row">
-                <span className="muted">前沿模型随代际升级</span>
-                <span>单次消耗不涨，未来自动无缝调用更强 Claude / Gemini 模型</span>
+                <span className="muted">宪法层（永不可改）</span>
+                <span>21M 硬顶 · Mint/Freeze=None · 10% 底仓 · 50% 4 年减半锁</span>
               </div>
               <div className="split-row">
-                <span className="muted">冷启动分发机制</span>
-                <span>X 每日公开限额领取 + 好友定向体验空投（零门槛 5 折）</span>
+                <span className="muted">参数校准层（稳态后可锁死）</span>
+                <span>智能体建造成本可先免费开放，稳定期后硬件钱包可永久放弃升级权</span>
               </div>
               <div className="split-row">
-                <span className="muted">Phase 1 → Phase 2</span>
-                <span>先聚焦唯一主币 $DCLONE 起量，再开放创作者/名人专属子币工厂</span>
+                <span className="muted">克制自助领体验币</span>
+                <a
+                  className="link"
+                  href="https://github.com/mark-agi/deepclone-solana/blob/main/CLAIM_AIRDROP.md"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub 公开小额自愿领取（不乱空投） <ExternalLink size={12} />
+                </a>
               </div>
               <div className="split-row">
                 <span className="muted">双路由地区合规隔离</span>
-                <span>默认/中国区隐藏一切钱包入口；合规国家签字确认后可用 5 折</span>
+                <span>默认/中国区 0 暴露；合规国家签字确认后可用永久 5 折</span>
               </div>
             </div>
           </div>
@@ -1218,17 +1244,17 @@ export default function App() {
             <div className="grid-3">
               {[
                 {
-                  src: "/visuals/identity-orbit-hero.png",
+                  src: "./visuals/identity-orbit-hero.png",
                   title: "AI 人格克隆核心引擎 · Identity Orbit",
                   desc: "多模态声音、记忆与逻辑沉淀，支持免会员直聊 20+ 公开克隆体与永久 5 折调用。",
                 },
                 {
-                  src: "/visuals/oral-history-session-v6.png",
+                  src: "./visuals/oral-history-session-v6.png",
                   title: "声音与记忆传承 · Oral History Session",
                   desc: "与时间对抗：珍贵口述史与人生经验沉淀为可随时对话的永久数字分身。",
                 },
                 {
-                  src: "/visuals/ascendant-virtual-human-v6.png",
+                  src: "./visuals/ascendant-virtual-human-v6.png",
                   title: "数字永生分身 · Ascendant Virtual Human",
                   desc: "接入 Claude / Gemini 前沿大模型，随底层模型升级持续进化交互能力。",
                 },

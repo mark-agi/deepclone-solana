@@ -5,16 +5,16 @@
 <h1 align="center">MyDeepClone Protocol (<code>$DCLONE</code>)</h1>
 
 <p align="center">
-  <strong>Bitcoin-Grade Hard Scarcity Meets Forward-Upgrading AI Clone Utility on Solana</strong><br/>
-  21,000,000 Hard Cap · Mint &amp; Freeze Permanently Revoked · 50% BTC 4-Year Halving Lock Vault · 5% → +1% Milestone Burn · 10% Supply Floor · Permanent 50% Off Frontier AI
+  <strong>Bitcoin-Grade Hard Scarcity Anchored to $10B Anthropic-Scale AI Compute on Solana</strong><br/>
+  21,000,000 Hard Cap · Mint &amp; Freeze Revoked · 50% BTC 4-Yr Halving Lock · 15-Cycle 5% → +1% Burn · 10% Floor · Permanent 50% Off Frontier AI
 </p>
 
 <p align="center">
   <a href="https://mydeepclone.com"><strong>Official Platform (mydeepclone.com)</strong></a> ·
-  <a href="./docs/WHITEPAPER_ZH_EN.md"><strong>Whitepaper v1.1 (中 / EN)</strong></a> ·
-  <a href="./docs/SECURITY_AUDIT_REPORT.md"><strong>Security Self-Audit</strong></a> ·
-  <a href="./docs/LEGAL_OPINION_PREP_MEMO.md"><strong>Compliance &amp; Geo-Gate</strong></a> ·
-  <a href="https://solscan.io/account/FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273?cluster=devnet"><strong>Live Devnet Program (Solscan)</strong></a>
+  <a href="https://mark-agi.github.io/deepclone-solana/"><strong>Live Interactive Workbench (Devnet)</strong></a> ·
+  <a href="./CLAIM_AIRDROP.md"><strong>Claim Early Devnet Trial</strong></a> ·
+  <a href="./docs/WHITEPAPER_ZH_EN.md"><strong>Whitepaper v1.2 (中 / EN)</strong></a> ·
+  <a href="https://solscan.io/token/CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2?cluster=devnet"><strong>Solscan Verified Token</strong></a>
 </p>
 
 <p align="center">
@@ -25,22 +25,20 @@
 
 ## Why MyDeepClone (`$DCLONE`)?
 
-Access to authentic human judgment, voice, and accumulated life wisdom becomes rarer as time moves forward. **MyDeepClone Protocol (`$DCLONE`)** anchors real AI Clone usage on [mydeepclone.com](https://mydeepclone.com) to **immutable, Bitcoin-grade on-chain monetary rules** on Solana:
+Access to authentic human judgment, voice, and accumulated life wisdom becomes rarer as time moves forward—while frontier AI foundation models continuously grow stronger. **MyDeepClone Protocol (`$DCLONE`)** anchors real AI Clone usage on [mydeepclone.com](https://mydeepclone.com) to **immutable, Bitcoin-grade on-chain monetary rules** on Solana:
 
 - **Permanent 50% Discount**: Pay with `$DCLONE` for AI clone conversations, voice synthesis, and frontier AI calls at **50% off standard USDC rates**.
-- **Forward-Upgrading Frontier Model Utility**: Holding `$DCLONE` gives discounted access to today's top models (Claude Code / Claude & Gemini series) and **automatically unlocks stronger next-generation models** as MyDeepClone upgrades its backend—without increasing base token consumption per call. *(Framed strictly as software utility upgrades, not financial investment returns.)*
-- **Membership-Free Direct Access & Personal Clones**: Chat directly with **20+ public AI clones** without monthly subscription walls, or create & host custom personal clones directly with `$DCLONE`.
-- **Daily Public Claim Pool & Early Creator Airdrops**: Dedicated `10%` (`2,100,000 $DCLONE`) early experience reserve supporting **transparent daily public claims announced on X** plus direct friend/creator drops (`npm run airdrop:friends`).
+- **Forward-Upgrading Frontier Model Utility**: Holding `$DCLONE` grants discounted access to today's top models (Anthropic Claude & Google Gemini series) and **automatically unlocks stronger next-generation models** as MyDeepClone upgrades—without token migration. *(Software utility upgrade only; never a financial return promise.)*
+- **Membership-Free Direct Access & Flexible Agent Creation**: Chat directly with **20+ public AI clones** with no monthly subscription wall. Core burn is anchored on **conversations**; publishing personal/public AI agents stays flexible at the app layer (can start **FREE `0`** during growth, with optional ~`10,000`-turn reference benchmark later).
 - **Bitcoin-Grade Hard Cap & Zero Admin Backdoors**:
   - `21,000,000` fixed cap (`8` decimals — exact BTC satoshi precision).
-  - `InitializeProtocol` enforces on-chain that **`Mint Authority == None`** and **`Freeze Authority == None`** before the protocol can even start.
+  - `InitializeProtocol` enforces on-chain that **`Mint Authority == None`** and **`Freeze Authority == None`**.
   - Immutable Metaplex metadata (`name = MyDeepClone`, `symbol = DCLONE`, `isMutable = false`).
-- **50% Locked in BTC 4-Year Halving Vault PDA (NOT Burned)**: `10,500,000 $DCLONE` is locked in a private-keyless Solana PDA releasing along Bitcoin's exact 4-year halving curve (`50% → 25% → 12.5% → ...`). There is **no** 50% upfront self-destruct.
-- **Programmed Self-Destruct Burn + `5% → +1%` Milestone Bonus Burn + `10%` Hard Floor**:
-  - **Every AI Chat Call**: Executes programmatic SPL `Burn` (`70%` creator / `20%` clone buyback & burn / `10%` `$DCLONE` burn).
-  - **Every Clone Model Creation**: Consumes `$DCLONE` along a BTC-halving cost curve (`≤ 9.53%` infinite sum) with direct on-chain burn.
-  - **Milestone Bonus Burn (`5% → +1%`)**: For every cumulative `5%` (`1,050,000 $DCLONE`) permanently burned via real usage, an additional `1%` (`210,000 $DCLONE`) milestone burn triggers from the protocol burn reserve.
-  - **10% Unburnable Hard Floor (`2,100,000 $DCLONE`)**: Smart-contract enforced floor guarantees total supply can **never burn to zero** and AI ecosystem utility never stops.
+- **50% Locked in BTC 4-Year Halving Vault PDA (NOT Burned)**: `10,500,000 $DCLONE` locked in a private-keyless Solana PDA releasing along Bitcoin's exact 4-year halving curve (`50% → 25% → 12.5% → ...`).
+- **\$10B Anthropic API Compute-Burn Anchor + Exact 15-Cycle `5% → +1%` Burn + `10%` Floor**:
+  - **Compute-Burn Anchor**: **`0.001575 $DCLONE` permanently burned per `\$1.00` Anthropic-equivalent retail API compute** (`0.0000315 $DCLONE` per `\$0.02` standard Sonnet deep conversation = `500B` turns; `0.0001575 $DCLONE` per `\$0.10` frontier Opus turn = `100B` turns). Reaching the `10%` floor genuinely requires **\$10,000,000,000 (100 亿美金)** of real AI compute consumption—impossible to drain cheaply at early prices!
+  - **Exact 15-Cycle Closure (`5% → +1%`)**: Every cumulative `5%` (`1,050,000 $DCLONE`) burned via real conversations triggers an extra `+1%` (`210,000 $DCLONE`) milestone burn from the protocol's dedicated `15%` (`3,150,000`) milestone reserve (never touching user wallets). `15 × (5% + 1%) = 75% usage + 15% milestone = 90%` (`18,900,000`) → lands cleanly on the immutable **`10%` (`2,100,000 $DCLONE`) unburnable hard floor**.
+- **Opt-In Small GitHub Trial Claim (Zero Spam)**: We never blast unsolicited airdrops. Friends and compliant early testers can self-serve request a small `50 $DCLONE` Devnet trial pack via **[CLAIM_AIRDROP.md](./CLAIM_AIRDROP.md)**.
 
 ---
 
@@ -60,16 +58,17 @@ Access to authentic human judgment, voice, and accumulated life wisdom becomes r
 
 ```text
 deepclone-solana/
-├── assets/                   # Official 1024x1024 Infinity (∞) Logo, Metaplex metadata.json & platform visuals
+├── CLAIM_AIRDROP.md          # Opt-in self-serve Devnet trial claim guide (zero spam)
+├── assets/                   # Official 1024x1024 Infinity (∞) Logo, Metaplex metadata.json & visuals
 ├── docs/
-│   ├── WHITEPAPER_ZH_EN.md   # Full Bilingual Whitepaper v1.1 (with visuals & 5%→+1% Milestone Burn)
+│   ├── WHITEPAPER_ZH_EN.md   # Full Bilingual Whitepaper v1.2 ($10B Anthropic Compute Anchor)
 │   ├── SECURITY_AUDIT_REPORT.md
 │   ├── LEGAL_OPINION_PREP_MEMO.md
-│   └── GITHUB_AND_X_LAUNCH_KIT.md # 5-Minute GitHub/X Setup Playbook & Launch Threads
+│   └── GITHUB_AND_X_LAUNCH_KIT.md
 ├── program/                  # Native Rust Solana SBF v3 Smart Contract (zero Anchor bloat, 190 KB)
 ├── sdk/                      # Zero-bloat TypeScript Borsh SDK & exact math quotes
 ├── scripts/                  # Local validator tests, paced Devnet deployer, Metaplex minter, airdrop-friends.ts
-└── web/                      # Live Solana Devnet Scarcity Dashboard & Whitepaper v1.1 Showcase
+└── web/                      # Live Solana Devnet Scarcity Dashboard & Whitepaper v1.2 Showcase
 ```
 
 ## Build, Test & Verify Locally

@@ -2,7 +2,7 @@
 
 Date: 2026-12-08  
 Status: Approved for Devnet / Local Prototype Implementation  
-Workspace: `/Users/mark/.gemini/antigravity/scratch/deepclone-solana`
+Workspace: `deepclone-solana`
 
 ## 1. Purpose & Design Goals
 
