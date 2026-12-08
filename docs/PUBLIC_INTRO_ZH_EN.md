@@ -54,4 +54,17 @@
 2. **2/4** Zero trust required — verify everything on-chain: 50% (`10.5M $DCLONE`) is locked in a private-keyless **BTC 4-Year Halving Vault PDA**. Nobody — not even the founder — can unlock a single satoshi early.
 3. **3/4** Every AI Clone model launched consumes `$DCLONE` (80% permanently locked in pool + 20% burned) on a **BTC halving curve** (every 1,000 clones) so supply can never drain. Every AI model usage splits **70% creator / 20% clone buyback-burn / 10% `$DCLONE` burn** with a hard **10% supply floor**.
 4. **4/4** Connect Phantom in 30 seconds on MyDeepClone (0-gas ownership verification), check live Solscan proofs, and start building your digital clone.
-   - Program ID / Contract Address (CA): *(populated automatically from deployment manifest)*
+
+---
+
+## Live Public Solana Devnet Verified Addresses (Solscan Proofs)
+
+- **Network**: Solana Devnet (`https://api.devnet.solana.com`)
+- **Program ID (`deepclone_factory`)**: [`FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273`](https://solscan.io/account/FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273?cluster=devnet)
+- **`$DCLONE` Master Mint CA (21M Hard Cap · Mint/Freeze REVOKED)**: [`5bFG2XduYYaAQRcuoHDEq3e97qFuSwgHfJ3v2STsdazQ`](https://solscan.io/account/5bFG2XduYYaAQRcuoHDEq3e97qFuSwgHfJ3v2STsdazQ?cluster=devnet)
+- **BTC 4-Year Halving Lock Vault PDA (`10,500,000 $DCLONE` / 50%)**: [`2en15ovCnBUCsi5tKe1iocXmma3oc7whRRjBr6SpQBi4`](https://solscan.io/account/2en15ovCnBUCsi5tKe1iocXmma3oc7whRRjBr6SpQBi4?cluster=devnet)
+- **Genesis Treasury Address (`9,497,987.49 $DCLONE` — Hardware Wallet Sweep Ready)**: [`4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY`](https://solscan.io/account/4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY?cluster=devnet)
+- **Protocol State PDA**: [`mo8st6ZAwfDhUqLpnrStzKAHGudiDZ3BSTKXHaHAQqM`](https://solscan.io/account/mo8st6ZAwfDhUqLpnrStzKAHGudiDZ3BSTKXHaHAQqM?cluster=devnet)
+- **USDC ↔ `$DCLONE` Pool PDA**: [`5eVPPpmHqZWD7kfeiq2iwA4Ct1c6vf5bZeQWLaLAvwYJ`](https://solscan.io/account/5eVPPpmHqZWD7kfeiq2iwA4Ct1c6vf5bZeQWLaLAvwYJ?cluster=devnet)
+- **Flagship Clone `$ATLAS` Mint (1M Hard Cap · Mint REVOKED)**: [`k73NUUoPGvSGbwpfzPJBt7mHbE3LMwPxbQhURQPei71`](https://solscan.io/account/k73NUUoPGvSGbwpfzPJBt7mHbE3LMwPxbQhURQPei71?cluster=devnet)
+- **Flagship Clone `$MARKAI` Mint (1M Hard Cap · Mint REVOKED)**: [`CoyoFajGZJdwktW7bUCx9d3F1sfCZP9Z65HLyJdWb8U8`](https://solscan.io/account/CoyoFajGZJdwktW7bUCx9d3F1sfCZP9Z65HLyJdWb8U8?cluster=devnet)

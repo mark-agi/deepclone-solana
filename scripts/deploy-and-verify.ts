@@ -2,11 +2,16 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  ComputeBudgetProgram,
   Connection,
   Keypair,
   LAMPORTS_PER_SOL,
   PublicKey,
+  SYSVAR_CLOCK_PUBKEY,
+  SYSVAR_RENT_PUBKEY,
+  SystemProgram,
   Transaction,
+  TransactionInstruction,
 } from "@solana/web3.js";
 import {
   AuthorityType,
@@ -66,14 +71,243 @@ const SOLANA_BIN = path.join(
   ".local/share/solana/install/active_release/bin/solana"
 );
 
+const BPF_LOADER_UPGRADEABLE_ID = new PublicKey(
+  "BPFLoaderUpgradeab1e11111111111111111111111"
+);
+const BUFFER_HEADER_SIZE = 37;
+const PROGRAM_ACCOUNT_SIZE = 36;
+
+async function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 async function sendTx(conn: Connection, tx: Transaction, signers: Keypair[]): Promise<string> {
-  const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash("confirmed");
-  tx.recentBlockhash = blockhash;
-  tx.feePayer = signers[0].publicKey;
-  tx.sign(...signers);
-  const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false });
-  await conn.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
-  return sig;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    try {
+      const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash("confirmed");
+      tx.recentBlockhash = blockhash;
+      tx.feePayer = signers[0].publicKey;
+      tx.signatures = [];
+      tx.sign(...signers);
+      const sig = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false });
+      await conn.confirmTransaction(
+        { signature: sig, blockhash, lastValidBlockHeight },
+        "confirmed"
+      );
+      return sig;
+    } catch (err: any) {
+      const msg = String(err?.message || err);
+      if (attempt < 6 && (msg.includes("429") || msg.includes("Too Many") || msg.includes("block height"))) {
+        await sleep(1500 * attempt);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw new Error("sendTx failed after retries");
+}
+
+function encodeU32(n: number): Buffer {
+  const b = Buffer.alloc(4);
+  b.writeUInt32LE(n, 0);
+  return b;
+}
+
+function encodeU64(n: bigint): Buffer {
+  const b = Buffer.alloc(8);
+  b.writeBigUInt64LE(n, 0);
+  return b;
+}
+
+async function deployProgramPaced(
+  conn: Connection,
+  payer: Keypair,
+  programKeypair: Keypair,
+  elfBytes: Buffer
+) {
+  const bufferKeypair = Keypair.generate();
+  const bufferLen = BUFFER_HEADER_SIZE + elfBytes.length;
+  const bufferRent = await conn.getMinimumBalanceForRentExemption(bufferLen);
+  console.log(
+    `Creating BPF buffer ${bufferKeypair.publicKey.toBase58()} (${bufferLen} bytes, rent ${(bufferRent / LAMPORTS_PER_SOL).toFixed(4)} SOL)...`
+  );
+
+  // 1. Create & initialize buffer
+  const initBufTx = new Transaction()
+    .add(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 20_000 }))
+    .add(
+      SystemProgram.createAccount({
+        fromPubkey: payer.publicKey,
+        newAccountPubkey: bufferKeypair.publicKey,
+        lamports: bufferRent,
+        space: bufferLen,
+        programId: BPF_LOADER_UPGRADEABLE_ID,
+      })
+    )
+    .add(
+      new TransactionInstruction({
+        programId: BPF_LOADER_UPGRADEABLE_ID,
+        keys: [
+          { pubkey: bufferKeypair.publicKey, isSigner: false, isWritable: true },
+          { pubkey: payer.publicKey, isSigner: false, isWritable: false },
+        ],
+        data: encodeU32(0), // InitializeBuffer
+      })
+    );
+  await sendTx(conn, initBufTx, [payer, bufferKeypair]);
+
+  // 2. Write ELF chunks cleanly paced to stay strictly under public Devnet RPC rate limits
+  const chunkSize = 900;
+  const chunks: Array<{ offset: number; slice: Buffer }> = [];
+  for (let offset = 0; offset < elfBytes.length; offset += chunkSize) {
+    chunks.push({ offset, slice: elfBytes.subarray(offset, offset + chunkSize) });
+  }
+  console.log(`Uploading ${chunks.length} chunks to Devnet buffer (paced to avoid 429)...`);
+
+  const batchSize = 3;
+  let { blockhash } = await conn.getLatestBlockhash("confirmed");
+  let blockhashFetchedAt = Date.now();
+  let completed = 0;
+
+  for (let i = 0; i < chunks.length; i += batchSize) {
+    if (Date.now() - blockhashFetchedAt > 18_000) {
+      ({ blockhash } = await conn.getLatestBlockhash("confirmed"));
+      blockhashFetchedAt = Date.now();
+    }
+    const batch = chunks.slice(i, i + batchSize);
+    const sigs = await Promise.all(
+      batch.map(async ({ offset, slice }) => {
+        for (let attempt = 1; attempt <= 6; attempt++) {
+          try {
+            const data = Buffer.concat([
+              encodeU32(1), // Write
+              encodeU32(offset),
+              encodeU64(BigInt(slice.length)),
+              slice,
+            ]);
+            const tx = new Transaction({ recentBlockhash: blockhash, feePayer: payer.publicKey })
+              .add(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 20_000 }))
+              .add(
+                new TransactionInstruction({
+                  programId: BPF_LOADER_UPGRADEABLE_ID,
+                  keys: [
+                    { pubkey: bufferKeypair.publicKey, isSigner: false, isWritable: true },
+                    { pubkey: payer.publicKey, isSigner: true, isWritable: false },
+                  ],
+                  data,
+                })
+              );
+            tx.sign(payer);
+            return await conn.sendRawTransaction(tx.serialize(), {
+              skipPreflight: true,
+              maxRetries: 3,
+            });
+          } catch (e: any) {
+            await sleep(1200 * attempt);
+            if (attempt >= 3) {
+              ({ blockhash } = await conn.getLatestBlockhash("confirmed"));
+              blockhashFetchedAt = Date.now();
+            }
+          }
+        }
+        throw new Error(`Failed to send chunk at offset ${offset}`);
+      })
+    );
+
+    // Wait briefly between batches so public Devnet RPC never 429s
+    await sleep(650);
+
+    // Every 24 chunks, verify batch landed & print progress
+    completed += batch.length;
+    if (completed % 24 === 0 || completed >= chunks.length) {
+      await sleep(1500);
+      const statuses = await conn.getSignatureStatuses(sigs);
+      const okCount = statuses.value.filter((s) => s && !s.err).length;
+      console.log(
+        `  Upload progress: ${completed}/${chunks.length} chunks (${Math.round((completed / chunks.length) * 100)}%, last batch confirmed ${okCount}/${sigs.length})`
+      );
+    }
+  }
+
+  // Wait and verify EVERY byte in the buffer matches our ELF, re-uploading any dropped chunk!
+  await sleep(3000);
+  for (let verifyPass = 1; verifyPass <= 3; verifyPass++) {
+    const bufAcc = await conn.getAccountInfo(bufferKeypair.publicKey, "confirmed");
+    if (!bufAcc) throw new Error("Buffer account disappeared");
+    const onChainElf = bufAcc.data.subarray(BUFFER_HEADER_SIZE, BUFFER_HEADER_SIZE + elfBytes.length);
+    const missing: Array<{ offset: number; slice: Buffer }> = [];
+    for (const c of chunks) {
+      if (!onChainElf.subarray(c.offset, c.offset + c.slice.length).equals(c.slice)) {
+        missing.push(c);
+      }
+    }
+    if (missing.length === 0) {
+      console.log(`  ✓ Verified 100% byte-for-byte integrity of all ${elfBytes.length} bytes on Devnet!`);
+      break;
+    }
+    console.log(`  Repairing ${missing.length} dropped chunks (pass ${verifyPass})...`);
+    for (const { offset, slice } of missing) {
+      const data = Buffer.concat([
+        encodeU32(1),
+        encodeU32(offset),
+        encodeU64(BigInt(slice.length)),
+        slice,
+      ]);
+      const tx = new Transaction()
+        .add(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 30_000 }))
+        .add(
+          new TransactionInstruction({
+            programId: BPF_LOADER_UPGRADEABLE_ID,
+            keys: [
+              { pubkey: bufferKeypair.publicKey, isSigner: false, isWritable: true },
+              { pubkey: payer.publicKey, isSigner: true, isWritable: false },
+            ],
+            data,
+          })
+        );
+      await sendTx(conn, tx, [payer]);
+      await sleep(350);
+    }
+    await sleep(2000);
+  }
+
+  // 3. Finalize DeployWithMaxDataLen
+  const [programDataPda] = PublicKey.findProgramAddressSync(
+    [programKeypair.publicKey.toBytes()],
+    BPF_LOADER_UPGRADEABLE_ID
+  );
+  const programRent = await conn.getMinimumBalanceForRentExemption(PROGRAM_ACCOUNT_SIZE);
+  const maxDataLen = elfBytes.length + 16_384;
+  console.log(`Finalizing DeployWithMaxDataLen -> ${programKeypair.publicKey.toBase58()}...`);
+  const deployTx = new Transaction()
+    .add(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 50_000 }))
+    .add(
+      SystemProgram.createAccount({
+        fromPubkey: payer.publicKey,
+        newAccountPubkey: programKeypair.publicKey,
+        lamports: programRent,
+        space: PROGRAM_ACCOUNT_SIZE,
+        programId: BPF_LOADER_UPGRADEABLE_ID,
+      })
+    )
+    .add(
+      new TransactionInstruction({
+        programId: BPF_LOADER_UPGRADEABLE_ID,
+        keys: [
+          { pubkey: payer.publicKey, isSigner: true, isWritable: true },
+          { pubkey: programDataPda, isSigner: false, isWritable: true },
+          { pubkey: programKeypair.publicKey, isSigner: false, isWritable: true },
+          { pubkey: bufferKeypair.publicKey, isSigner: false, isWritable: true },
+          { pubkey: SYSVAR_RENT_PUBKEY, isSigner: false, isWritable: false },
+          { pubkey: SYSVAR_CLOCK_PUBKEY, isSigner: false, isWritable: false },
+          { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+          { pubkey: payer.publicKey, isSigner: true, isWritable: false },
+        ],
+        data: Buffer.concat([encodeU32(2), encodeU64(BigInt(maxDataLen))]),
+      })
+    );
+  const deploySig = await sendTx(conn, deployTx, [payer, programKeypair]);
+  console.log(`✓ Program DEPLOYED LIVE ON SOLANA DEVNET! tx: ${deploySig}`);
 }
 
 function loadOrCreateKeypair(filePath: string): Keypair {
@@ -128,21 +362,8 @@ async function main() {
   if (!existingProg) {
     await ensureDevnetSol(conn, deployer.publicKey, Math.min(neededSol, 2.5));
     console.log(`Deploying program ${programId.toBase58()} to Solana Devnet...`);
-    execFileSync(
-      SOLANA_BIN,
-      [
-        "program",
-        "deploy",
-        PROGRAM_SO,
-        "--url",
-        DEVNET_RPC,
-        "--keypair",
-        DEPLOYER_KEY_PATH,
-        "--program-id",
-        PROGRAM_KEY_PATH,
-      ],
-      { stdio: "inherit" }
-    );
+    const elfBytes = fs.readFileSync(PROGRAM_SO);
+    await deployProgramPaced(conn, deployer, programKeypair, elfBytes);
   } else {
     console.log(`Program ${programId.toBase58()} already deployed on Devnet.`);
   }

@@ -1,26 +1,25 @@
 {
-  "network": "localnet",
-  "rpcUrl": "http://127.0.0.1:8899",
-  "localFaucetUrl": "http://127.0.0.1:8898/faucet",
-  "deployedAt": "2026-12-08T16:36:17.321Z",
-  "programId": "2pxpJGP9W3kdvYvBtaVYenuXToXcDbcL24jMW2htbX97",
-  "deployer": "GgyaUvgJKXAw9zohPegcDHhJ958uwzwSUzsAabKaxJg8",
-  "genesisTreasuryAddress": "GgyaUvgJKXAw9zohPegcDHhJ958uwzwSUzsAabKaxJg8",
+  "network": "devnet",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "deployedAt": "2026-12-08T18:06:46.972Z",
+  "programId": "FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273",
+  "deployer": "4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY",
+  "genesisTreasuryAddress": "4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY",
   "genesisTreasuryBalanceDclone": "949798749125810",
-  "dcloneMint": "AxGGWoXgK5Xcrr5bBLzEBwegZALRBwwVSYpVft27Mwzi",
-  "usdcMint": "EunmzBPFL8tEvkJeBd2tKdpaC7QQG98RD3kcp7bKTjYE",
-  "protocolPda": "7bujHcrcbmq7QMxP3faz3xpHqQboNEWGwqJNZxNP8fSD",
-  "stablePoolPda": "4q9KzvHfomMCjD5fsaDQRbxN2uGfv2KGLu76ZZfpssFS",
-  "stableVaultPda": "6WL1xuADTLKXQuNy6vrht8RQSGVR2sXzEiWrjSzeFM9f",
-  "stableDcloneVaultPda": "gHTsayFrc4Yj8Z8AFbDQWciC6p9Dr6jgggndw9Nd7vN",
+  "dcloneMint": "5bFG2XduYYaAQRcuoHDEq3e97qFuSwgHfJ3v2STsdazQ",
+  "usdcMint": "Cvoon1MtnKcMYywKt699KFgeZVDu6VscrLtsUnMHGxkU",
+  "protocolPda": "mo8st6ZAwfDhUqLpnrStzKAHGudiDZ3BSTKXHaHAQqM",
+  "stablePoolPda": "5eVPPpmHqZWD7kfeiq2iwA4Ct1c6vf5bZeQWLaLAvwYJ",
+  "stableVaultPda": "2YYAjfYBp7Agyj2Wr3hoPtzDFKfVkt5ANTGBMZTpjyyN",
+  "stableDcloneVaultPda": "227u73B6Fibgq2iCn4Y4g3rs9mUCqjUBpokUdFEZnqyq",
   "halvingVault": {
     "vaultId": "btc-reserve-4yr-v1",
-    "vaultPda": "4LKY92gFjdN7vZhv8egbLUChWMH1jPKgdGqcE27A1v7q",
-    "tokenVaultPda": "AKd97A2Lrq8j9JisJuFgNrjK86rbZhj2Rvi2N7ei4VWM",
-    "beneficiary": "GgyaUvgJKXAw9zohPegcDHhJ958uwzwSUzsAabKaxJg8",
+    "vaultPda": "2en15ovCnBUCsi5tKe1iocXmma3oc7whRRjBr6SpQBi4",
+    "tokenVaultPda": "DDkdEamvjq7gFXrraf8EQVmrKUcMdiGeZHLL1tR5aMoa",
+    "beneficiary": "4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY",
     "totalLocked": "1050000000000000",
     "epochDurationSecs": "126144000",
-    "initTx": "5bVzJ53AVY2VtjPiJboB7Rr8Eqswh6hP2MSyDDjFgm4yZQy6uQyQdtyUb4YoEzMyueAG44BpxcyZFHQC7yug2ZLZ"
+    "initTx": "2MHAho6zpn7A9UsA59ffDDTELTSDNZUBLXQ13qraZbS4qHAVMN5KG5bVWrVBjowpJnDkyYoWwmJT1CidbyNqndDS"
   },
   "verifiedSnapshot": {
     "dcloneGenesisSupply": "2100000000000000",
@@ -38,12 +37,12 @@
       "name": "Atlas AI Clone",
       "symbol": "ATLAS",
       "uri": "https://mydeepclone.com/public-clones/atlas",
-      "clonePool": "2n2wXg3NnfbYFkAfLgpGWDa2whCY1t5cTb6HqoT4KWu9",
-      "cloneMint": "4yM4smpcbkrSMUdvAMt5zQU91wUmV2R5z88K2bprpPVe",
-      "dcloneVault": "5byZm2Jsd9e97agidzTrcKFmq6UFW7g6L5yCnShV9Z1R",
-      "cloneVault": "HkHntuypQ9g1Zy7bTNw8Ei6CHZB7L55iwohi3opJxZ7r",
-      "creatorFeeVault": "62QN5jo9PND4cy6peiS9dCiXBbbToQ5PsMkgKxz2mUoc",
-      "createTx": "62VDqoXGxVpGkRgQAFV33kRuxCNSVfaRhVMBimGyfez3i5hsHToisNU6Dzf6Z5ejujGGzQa1XCyj9Ereg47zKvFG"
+      "clonePool": "8Ft9iwAaAFSDLoC5atgKfDCm1mg8Zbm6wU3cmkdXjCbH",
+      "cloneMint": "k73NUUoPGvSGbwpfzPJBt7mHbE3LMwPxbQhURQPei71",
+      "dcloneVault": "26Tr8PA2JASCypNuKriLUf6m3RxocgzJp3r2352nky2r",
+      "cloneVault": "GfJifNVFr8nHS6rapo2waUvogZ9KR4JSKDFzyLJWdJWk",
+      "creatorFeeVault": "HFGdkysNpfXVTQ4sMzt2a8wYxWe6Sew1by9wZFkwGM9L",
+      "createTx": "2JGacRHRVGJRRXyqFzqo2XwCxPwoKxA8wVwxWVRcSYPPKnhN94wPzitdj9FA6ahSvukASiNjicczqhrqvoegpGTU"
     },
     {
       "cloneId": "mark-founder-ai-02",
@@ -51,22 +50,22 @@
       "name": "Mark Founder Clone",
       "symbol": "MARKAI",
       "uri": "https://mydeepclone.com/public-clones/mark",
-      "clonePool": "A32mQdiPW5RDrpyGodgG3bJRE4zaePZkyZ3kGYuDGJk4",
-      "cloneMint": "7xDtjs2vbo6ELJsMnco5oiV46CTgwimDWRVuicxeAUKR",
-      "dcloneVault": "BSABeYGg1Wxz4owPJtfJrskWf517APoDQotR2g7EUb8d",
-      "cloneVault": "3LSyty5pEKFFPDbTjj4iiVsQscAySfamFoSmo1ZxCHha",
-      "creatorFeeVault": "HHrmNjqPNxyQKD2s65tnZS2w3m4zTmohr6BCpYVYk6Qq",
-      "createTx": "55sBZA1mdg6JHAjhrgz1pgodo4KvpSZ7ibP69s2UzQXR9cBaT7t652ZUkTcBTVGv6JmNRPAyGbk9Kv7CDBsXJCAo"
+      "clonePool": "FkCh7LyiHKMAhJhTGcVHzmxxhvorXH9hZkH9byc23LHA",
+      "cloneMint": "CoyoFajGZJdwktW7bUCx9d3F1sfCZP9Z65HLyJdWb8U8",
+      "dcloneVault": "7BeXTrR7pvCjgbuu3nuJ8WLpTaEV5b88ZuxuPpcHAKWM",
+      "cloneVault": "6SMPwfVjYdvkQZzKBiBcLNTkfXCqm2H8914MhzCbxcdF",
+      "creatorFeeVault": "ELPKK61dWnUtGojxtrHY9kpTT1vay31XfUrdyr2XDNHt",
+      "createTx": "3XhYmr3uRnSCWYU6da5QpsJP38sesjfnxbQzaZmvHQC6SmAQiWrZVgvEMA9gLpJfsTgaFHk9WW9D6nv8MnHukJQv"
     }
   ],
   "transactions": {
-    "mintGenesis": "5VtdbZWYYuyLdhwwodEHfmzRgTEYZnsAnkyKFuP33zqGDfRFbqchekScRcvvxeR9uFoNrNu3GRvZLscKSJF55SrB",
-    "revokeMintAuthority": "4gxtm43Sg1g4yDdcaqd8Z7fr96H7YQdhL3wyGKKVgCkvJtjDAUB2YMnwJDvebFcSc4HycXzZeuenECbqRKDWqmVj",
-    "initProtocol": "HF3KXFevRj4wNWPmFACrbeEyQQVYcDyFihnY3Qeq4XSRDW2WTeo15MH5yGWs9QRjz3qWvDzSuu1b2TEjh9pGUXZ",
-    "initStablePool": "2dyLL6vmPoLVUxchp2e15RHShg96St9vdh3QXYQQCoBoP7RobBvbic8K47Ug2JrfZCzsKzqwQweLaZBVNWLYN39H",
-    "initBtcHalvingVault": "5bVzJ53AVY2VtjPiJboB7Rr8Eqswh6hP2MSyDDjFgm4yZQy6uQyQdtyUb4YoEzMyueAG44BpxcyZFHQC7yug2ZLZ",
-    "atomicUsdcBuyAtlas": "fDKztHcPnZpzR89EqyYXW2PjRKZ5ueSFz1LRnYN6ajbV3aUNGH9QUbLBR4uuCZaSSMNtZN1zdSwUsiWFAvN7MaV",
-    "aiUsageDoubleBurn": "3uEbe85pDzb8ZgzCP7Vq5N3E9T3GJBfYADbmRZSsKbHAuF4ucg51VKjPVcCFe9o6eSiAdR9ewVco7TkNLe2vnMaC",
-    "claimCreatorFees": "4bTMXE4BmokHx26u6T8eoUiruA18cuFwvpg4iicvRihcJc7E9ePTXSS97sy1WdEJL8pUSrsr8hDDCU6kv1cpg4rR"
+    "mintGenesis": "g2DCppN14yfnCseUx7Cf8Z6t8xyssCAmE4gjE8Kv6M17vQioMut6yXXympSuQw2dkqJd7hGv3UDieXhAjcY3i5w",
+    "revokeMintAuthority": "PVLk8S3x7UjBuTkr8j6LCY9mhWfYw8ErASgpquSuvwNq4bzoZwsp5a5E1nBz8afjpRrUStPiupsz9PCUpp4HhPT",
+    "initProtocol": "2V1kv7pKvKKRngbGTFWncazy5eGmVRFb7YVFREQUDjAaexLt6N8sVQ6VUjb8SdS2njFi28bxPw6v6gFsKGeRJzE7",
+    "initStablePool": "3jTrF59fSmo35HTR1kmvExJQmuoDFapf4UqNzhn7zskMXSVgJhnVom9EJ3pCQNQ9qziY8V7au7Estj46n8udHKzW",
+    "initBtcHalvingVault": "2MHAho6zpn7A9UsA59ffDDTELTSDNZUBLXQ13qraZbS4qHAVMN5KG5bVWrVBjowpJnDkyYoWwmJT1CidbyNqndDS",
+    "atomicUsdcBuyAtlas": "2DYfascxxxaRWS9AoqWyCvCQyhNxcg7vUJsHVLGhT5Ya2r2v5XzzdJjYHGVw3mq567t6MLfL4LKDiGnpwByENFsi",
+    "aiUsageDoubleBurn": "5qAao32x7ugEkWekRZV6aNeaDEJoJFC8edNXV7VC462BVY4FquKVYm7LUNr29A9Lw6jaKpppcNKhrB9NCUgN5Bgz",
+    "claimCreatorFees": "4aLmBkutYB2nQTxU8LCeZYsZXm55ivv97bzzGFS8H1C7iJpmQeNJXkNET56sxWzTt4UydKU4sLJR7EkcJhvrPhQM"
   }
 }
