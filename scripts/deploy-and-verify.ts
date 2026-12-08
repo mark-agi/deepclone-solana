@@ -18,6 +18,8 @@ import {
   setAuthority,
 } from "@solana/spl-token";
 import {
+  BTC_HALVING_EPOCH_SECS,
+  BTC_HALVING_VAULT_AMOUNT,
   DCLONE_DECIMALS,
   DCLONE_GENESIS_SUPPLY,
   DCLONE_UNIT,
@@ -33,11 +35,13 @@ import {
   buildBuyCloneTokenIx,
   buildClaimCreatorFeesIx,
   buildCreateCloneTokenIx,
+  buildInitializeHalvingVaultIx,
   buildInitializeProtocolIx,
   buildInitializeStablePoolIx,
   buildPayForUsageIx,
   buildSwapStableForDcloneIx,
   deriveClonePoolPdas,
+  deriveHalvingVaultPdas,
   deriveProtocolPda,
   deriveStablePoolPdas,
   formatUnits,
@@ -52,6 +56,10 @@ const DEPLOYER_KEY_PATH = path.join(KEYS_DIR, "devnet-deployer.json");
 const PROGRAM_KEY_PATH = path.join(KEYS_DIR, "devnet-program.json");
 const PROGRAM_SO = path.join(ROOT, "target", "deploy", "deepclone_factory.so");
 const MANIFEST_PATH = path.join(ROOT, "web", "src", "config", "devnet-deployment.json");
+const MYDEEPCLONE_CONFIG_PATH = path.resolve(
+  ROOT,
+  "../deepclone-v2/website/src/solana-protocol-config.json"
+);
 const DEVNET_RPC = "https://api.devnet.solana.com";
 const SOLANA_BIN = path.join(
   process.env.HOME || "",
@@ -229,6 +237,28 @@ async function main() {
   const stablePdas = deriveStablePoolPdas(programId, protocolPda, usdcMint);
   console.log(`USDC Pool PDA: ${stablePdas.stablePool.toBase58()} (tx: ${txInitStable})`);
 
+  // Lock 10,500,000 $DCLONE (50%) into BTC 4-Year Halving Lock Vault PDA
+  const vaultId = "btc-reserve-4yr-v1";
+  const vaultHash = await hashCloneId(vaultId);
+  const hvPdas = deriveHalvingVaultPdas(programId, protocolPda, vaultHash);
+  const txInitHalvingVault = await sendTx(
+    conn,
+    new Transaction().add(
+      buildInitializeHalvingVaultIx({
+        programId,
+        funder: deployer.publicKey,
+        dcloneMint,
+        beneficiary: deployer.publicKey,
+        funderDcloneAta: deployerDcloneAta,
+        vaultIdHash: vaultHash,
+        totalLocked: BTC_HALVING_VAULT_AMOUNT,
+        epochDurationSecs: BTC_HALVING_EPOCH_SECS,
+      })
+    ),
+    [deployer]
+  );
+  console.log(`BTC 4-Year Halving Vault (10.5M $DCLONE locked): ${hvPdas.halvingVault.toBase58()} (tx: ${txInitHalvingVault})`);
+
   // Create 2 Flagship AI Clones
   const clones = [
     {
@@ -382,6 +412,7 @@ async function main() {
 
   const finalDcloneMint = await getMint(conn, dcloneMint);
   const finalAtlasMint = await getMint(conn, atlasPdas.cloneMint);
+  const genesisTreasuryBal = (await getAccount(conn, deployerDcloneAta)).amount;
 
   const manifest = {
     network: "devnet",
@@ -389,12 +420,23 @@ async function main() {
     deployedAt: new Date().toISOString(),
     programId: programId.toBase58(),
     deployer: deployer.publicKey.toBase58(),
+    genesisTreasuryAddress: deployer.publicKey.toBase58(),
+    genesisTreasuryBalanceDclone: genesisTreasuryBal.toString(),
     dcloneMint: dcloneMint.toBase58(),
     usdcMint: usdcMint.toBase58(),
     protocolPda: protocolPda.toBase58(),
     stablePoolPda: stablePdas.stablePool.toBase58(),
     stableVaultPda: stablePdas.stableVault.toBase58(),
     stableDcloneVaultPda: stablePdas.dcloneVault.toBase58(),
+    halvingVault: {
+      vaultId,
+      vaultPda: hvPdas.halvingVault.toBase58(),
+      tokenVaultPda: hvPdas.tokenVault.toBase58(),
+      beneficiary: deployer.publicKey.toBase58(),
+      totalLocked: BTC_HALVING_VAULT_AMOUNT.toString(),
+      epochDurationSecs: BTC_HALVING_EPOCH_SECS.toString(),
+      initTx: txInitHalvingVault,
+    },
     verifiedSnapshot: {
       dcloneGenesisSupply: DCLONE_GENESIS_SUPPLY.toString(),
       dcloneLiveSupply: finalDcloneMint.supply.toString(),
@@ -410,6 +452,7 @@ async function main() {
       revokeMintAuthority: txRevokeMint,
       initProtocol: txInitProtocol,
       initStablePool: txInitStable,
+      initBtcHalvingVault: txInitHalvingVault,
       atomicUsdcBuyAtlas: txAtomicUsdcBuy,
       aiUsageDoubleBurn: txUsageBurn,
       claimCreatorFees: txClaimFees,
@@ -418,7 +461,12 @@ async function main() {
 
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+  if (fs.existsSync(path.dirname(MYDEEPCLONE_CONFIG_PATH))) {
+    fs.writeFileSync(MYDEEPCLONE_CONFIG_PATH, JSON.stringify(manifest, null, 2));
+    console.log(`Synced MyDeepClone protocol config -> ${MYDEEPCLONE_CONFIG_PATH}`);
+  }
   console.log(`\nManifest written to ${MANIFEST_PATH}`);
+  console.log(`Genesis Treasury (${deployer.publicKey.toBase58()}): ${formatUnits(genesisTreasuryBal, 8)} $DCLONE ready for hardware wallet sweep`);
   console.log(
     `$DCLONE live supply: ${formatUnits(finalDcloneMint.supply, 8)} / 21,000,000 (burned ${formatUnits(DCLONE_GENESIS_SUPPLY - finalDcloneMint.supply, 8)})`
   );

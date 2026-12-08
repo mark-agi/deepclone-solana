@@ -29,12 +29,23 @@ export interface DeploymentManifest {
   deployedAt: string;
   programId: string;
   deployer: string;
+  genesisTreasuryAddress?: string;
+  genesisTreasuryBalanceDclone?: string;
   dcloneMint: string;
   usdcMint: string;
   protocolPda: string;
   stablePoolPda: string;
   stableVaultPda: string;
   stableDcloneVaultPda: string;
+  halvingVault?: {
+    vaultId: string;
+    vaultPda: string;
+    tokenVaultPda: string;
+    beneficiary: string;
+    totalLocked: string;
+    epochDurationSecs: string;
+    initTx: string;
+  };
   verifiedSnapshot: {
     dcloneGenesisSupply: string;
     dcloneLiveSupply: string;

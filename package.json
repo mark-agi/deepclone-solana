@@ -7,7 +7,8 @@
     "typecheck": "tsc -p sdk/tsconfig.json --noEmit",
     "test:local": "tsx scripts/test-local.ts",
     "live:local": "tsx scripts/start-local-live.ts",
-    "deploy:devnet": "tsx scripts/deploy-and-verify.ts"
+    "deploy:devnet": "tsx scripts/deploy-and-verify.ts",
+    "sweep:hardware": "tsx scripts/sweep-to-hardware.ts"
   },
   "dependencies": {
     "@solana/spl-token": "^0.4.9",

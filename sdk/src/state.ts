@@ -58,6 +58,19 @@ export interface StablePool {
   totalVolumeStable: bigint;
 }
 
+export interface HalvingVault {
+  address?: PublicKey;
+  bump: number;
+  protocol: PublicKey;
+  beneficiary: PublicKey;
+  vaultIdHash: Uint8Array;
+  tokenVault: PublicKey;
+  totalLocked: bigint;
+  totalReleased: bigint;
+  startTimestamp: bigint;
+  epochDurationSecs: bigint;
+}
+
 export async function hashCloneId(cloneId: string): Promise<Uint8Array> {
   const bytes = new TextEncoder().encode(cloneId);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -114,6 +127,22 @@ export function deriveClonePoolPdas(
     programId
   );
   return { clonePool, cloneMint, dcloneVault, cloneVault, creatorFeeVault };
+}
+
+export function deriveHalvingVaultPdas(
+  programId: PublicKey,
+  protocolPda: PublicKey,
+  vaultIdHash: Uint8Array
+) {
+  const [halvingVault] = PublicKey.findProgramAddressSync(
+    [SEEDS.HALVING_VAULT, protocolPda.toBytes(), vaultIdHash],
+    programId
+  );
+  const [tokenVault] = PublicKey.findProgramAddressSync(
+    [SEEDS.HALVING_TOKEN_VAULT, halvingVault.toBytes()],
+    programId
+  );
+  return { halvingVault, tokenVault };
 }
 
 export function decodeProtocolState(data: Uint8Array): ProtocolState {
@@ -190,5 +219,25 @@ export function decodeStablePool(data: Uint8Array, address?: PublicKey): StableP
     dcloneVault: r.pubkey(),
     feeBps: r.u16(),
     totalVolumeStable: r.u64(),
+  };
+}
+
+export function decodeHalvingVault(data: Uint8Array, address?: PublicKey): HalvingVault {
+  const r = new BorshReader(data);
+  const disc = r.ascii(8);
+  if (disc !== DISCRIMINATORS.HALVING_VAULT) {
+    throw new Error(`Invalid HalvingVault discriminator: ${disc}`);
+  }
+  return {
+    address,
+    bump: r.u8(),
+    protocol: r.pubkey(),
+    beneficiary: r.pubkey(),
+    vaultIdHash: r.fixedBytes(32),
+    tokenVault: r.pubkey(),
+    totalLocked: r.u64(),
+    totalReleased: r.u64(),
+    startTimestamp: r.u64(),
+    epochDurationSecs: r.u64(),
   };
 }

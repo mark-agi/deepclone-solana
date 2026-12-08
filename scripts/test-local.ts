@@ -33,17 +33,22 @@ import {
   USDC_UNIT,
   buildBuyCloneTokenIx,
   buildClaimCreatorFeesIx,
+  buildClaimHalvingReleaseIx,
   buildCreateCloneTokenIx,
+  buildInitializeHalvingVaultIx,
   buildInitializeProtocolIx,
   buildInitializeStablePoolIx,
   buildPayForUsageIx,
   buildSellCloneTokenIx,
   buildSwapDcloneForStableIx,
   buildSwapStableForDcloneIx,
+  buildTransferHalvingBeneficiaryIx,
   decodeClonePool,
+  decodeHalvingVault,
   decodeProtocolState,
   decodeStablePool,
   deriveClonePoolPdas,
+  deriveHalvingVaultPdas,
   deriveProtocolPda,
   deriveStablePoolPdas,
   formatUnits,
@@ -730,6 +735,95 @@ async function main() {
 
     console.log(
       "  [PASS] Live Halving (1000 -> 500 -> 250) & Hard Supply Floor clamping + overflow redirection verified!"
+    );
+
+    // ------------------------------------------------------------------
+    // TEST 7: BTC 4-Year Halving Lock Vault + Hardware Wallet Handoff
+    // ------------------------------------------------------------------
+    console.log("\n8. Testing BTC-Style Halving Lock Vault & Hardware Wallet Handoff...");
+    const hwWallet = Keypair.generate();
+    await airdrop(conn, hwWallet.publicKey, 2);
+    const hwDcloneAta = await createAssociatedTokenAccountIdempotent(
+      conn,
+      hwWallet,
+      dcloneMint,
+      hwWallet.publicKey
+    );
+
+    const vaultHash = await hashCloneId("btc-reserve-vault-v1");
+    const lockedAmount = 10_500_000n * DCLONE_UNIT; // 50% of 21M supply!
+    await sendTx(
+      conn,
+      new Transaction().add(
+        buildInitializeHalvingVaultIx({
+          programId,
+          funder: authority.publicKey,
+          dcloneMint,
+          beneficiary: authority.publicKey,
+          funderDcloneAta: authDcloneAta,
+          vaultIdHash: vaultHash,
+          totalLocked: lockedAmount,
+          epochDurationSecs: 4n, // 4s test epoch to verify real time-gated release
+        })
+      ),
+      [authority]
+    );
+    const hvPdas = deriveHalvingVaultPdas(programId, protocolPda, vaultHash);
+    assert.equal((await getAccount(conn, hvPdas.tokenVault)).amount, lockedAmount);
+
+    // Attacker cannot claim or hijack beneficiary
+    await expectFail("Attacker cannot hijack HalvingVault beneficiary", async () => {
+      await sendTx(
+        conn,
+        new Transaction().add(
+          buildTransferHalvingBeneficiaryIx({
+            programId,
+            currentBeneficiary: attacker.publicKey,
+            newBeneficiary: attacker.publicKey,
+            dcloneMint,
+            vaultIdHash: vaultHash,
+          })
+        ),
+        [attacker]
+      );
+    });
+
+    // Hand off beneficiary to Mark's Hardware Wallet (does NOT unlock early!)
+    await sendTx(
+      conn,
+      new Transaction().add(
+        buildTransferHalvingBeneficiaryIx({
+          programId,
+          currentBeneficiary: authority.publicKey,
+          newBeneficiary: hwWallet.publicKey,
+          dcloneMint,
+          vaultIdHash: vaultHash,
+        })
+      ),
+      [authority]
+    );
+    const hvState = decodeHalvingVault((await conn.getAccountInfo(hvPdas.halvingVault))!.data);
+    assert.equal(hvState.beneficiary.toBase58(), hwWallet.publicKey.toBase58());
+
+    // Wait 2 seconds -> Hardware Wallet claims only the linear BTC-halving vested slice!
+    await sleep(2200);
+    await sendTx(
+      conn,
+      new Transaction().add(
+        buildClaimHalvingReleaseIx({
+          programId,
+          beneficiary: hwWallet.publicKey,
+          dcloneMint,
+          vaultIdHash: vaultHash,
+          beneficiaryDcloneAta: hwDcloneAta,
+        })
+      ),
+      [hwWallet]
+    );
+    const hwClaimed = (await getAccount(conn, hwDcloneAta)).amount;
+    assert.ok(hwClaimed > 0n && hwClaimed < lockedAmount, "Only vested BTC-halving slice released");
+    console.log(
+      `  [PASS] 10.5M $DCLONE locked in HalvingVault PDA, beneficiary handed off to hardware wallet, vested slice ${formatUnits(hwClaimed, 8)} released on schedule`
     );
 
     console.log("\n==============================================================");

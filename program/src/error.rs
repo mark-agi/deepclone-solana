@@ -44,6 +44,9 @@ pub enum DeepCloneError {
 
     #[error("No creator fees available to claim")]
     NoFeesToClaim,
+
+    #[error("No BTC-halving vested tokens available to release yet")]
+    NothingToRelease,
 }
 
 impl From<DeepCloneError> for ProgramError {

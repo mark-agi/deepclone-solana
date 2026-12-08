@@ -163,4 +163,41 @@ pub enum DeepCloneInstruction {
     /// 3. `[writable]` creator_dclone_ata
     /// 4. `[]` token_program
     ClaimCreatorFees,
+
+    /// 9. Lock `$DCLONE` into a private-keyless BTC-style halving release vault PDA.
+    ///
+    /// Accounts:
+    /// 0. `[signer, writable]` funder (payer)
+    /// 1. `[]` protocol_pda
+    /// 2. `[]` dclone_mint
+    /// 3. `[]` beneficiary
+    /// 4. `[writable]` halving_vault_pda (seeds: ["halving_vault", protocol, vault_id_hash])
+    /// 5. `[writable]` halving_token_vault_pda (seeds: ["halving_token_vault", halving_vault])
+    /// 6. `[writable]` funder_dclone_ata
+    /// 7. `[]` token_program
+    /// 8. `[]` system_program
+    InitializeHalvingVault {
+        vault_id_hash: [u8; 32],
+        total_locked: u64,
+        epoch_duration_secs: u64,
+    },
+
+    /// 10. Beneficiary claims only the BTC-halving vested portion unlocked so far.
+    ///
+    /// Accounts:
+    /// 0. `[signer]` beneficiary
+    /// 1. `[writable]` halving_vault_pda
+    /// 2. `[writable]` halving_token_vault_pda
+    /// 3. `[writable]` beneficiary_dclone_ata
+    /// 4. `[]` token_program
+    ClaimHalvingRelease,
+
+    /// 11. Hand off HalvingVault beneficiary authority (e.g. to founder hardware wallet)
+    /// without accelerating any locked tokens.
+    ///
+    /// Accounts:
+    /// 0. `[signer]` current_beneficiary
+    /// 1. `[writable]` halving_vault_pda
+    /// 2. `[]` new_beneficiary
+    TransferHalvingBeneficiary,
 }

@@ -12,10 +12,13 @@ pub const CLONE_FEE_VAULT_SEED: &[u8] = b"clone_fee_vault";
 pub const STABLE_POOL_SEED: &[u8] = b"stable_pool";
 pub const STABLE_VAULT_SEED: &[u8] = b"stable_vault";
 pub const STABLE_DCLONE_VAULT_SEED: &[u8] = b"stable_dclone_vault";
+pub const HALVING_VAULT_SEED: &[u8] = b"halving_vault";
+pub const HALVING_TOKEN_VAULT_SEED: &[u8] = b"halving_token_vault";
 
 pub const DISC_PROTOCOL: [u8; 8] = *b"DC_PROTO";
 pub const DISC_CLONE_POOL: [u8; 8] = *b"DC_CLONE";
 pub const DISC_STABLE_POOL: [u8; 8] = *b"DC_STABL";
+pub const DISC_HALVING_VAULT: [u8; 8] = *b"DC_HVLT1";
 
 pub const MAX_NAME_LEN: usize = 32;
 pub const MAX_SYMBOL_LEN: usize = 12;
@@ -43,7 +46,7 @@ pub struct ProtocolState {
 }
 
 impl ProtocolState {
-    pub const SPACE: usize = 8 + 1 + 32 + 32 + (8 * 9) + (2 * 5) + 32; // generous padding
+    pub const SPACE: usize = 8 + 1 + 32 + 32 + (8 * 9) + (2 * 5) + 32;
 
     pub fn unpack(data: &[u8]) -> Result<Self, ProgramError> {
         if data.len() < 8 || data[..8] != DISC_PROTOCOL {
@@ -154,6 +157,47 @@ impl StablePool {
         }
         dst.fill(0);
         dst[..8].copy_from_slice(&DISC_STABLE_POOL);
+        let bytes = borsh::to_vec(self).map_err(|_| DeepCloneError::InvalidAccountData)?;
+        if 8 + bytes.len() > dst.len() {
+            return Err(DeepCloneError::InvalidAccountData.into());
+        }
+        dst[8..8 + bytes.len()].copy_from_slice(&bytes);
+        Ok(())
+    }
+}
+
+/// Private-keyless BTC-style 4-year halving lock vault PDA.
+/// Locked `$DCLONE` can only be released along the immutable Bitcoin halving curve.
+#[derive(BorshSerialize, BorshDeserialize, Debug, Clone)]
+pub struct HalvingVault {
+    pub bump: u8,
+    pub protocol: Pubkey,
+    pub beneficiary: Pubkey,
+    pub vault_id_hash: [u8; 32],
+    pub token_vault: Pubkey,
+    pub total_locked: u64,
+    pub total_released: u64,
+    pub start_timestamp: i64,
+    pub epoch_duration_secs: u64,
+}
+
+impl HalvingVault {
+    pub const SPACE: usize = 8 + 1 + (32 * 4) + (8 * 4) + 32;
+
+    pub fn unpack(data: &[u8]) -> Result<Self, ProgramError> {
+        if data.len() < 8 || data[..8] != DISC_HALVING_VAULT {
+            return Err(DeepCloneError::InvalidAccountData.into());
+        }
+        let mut slice = &data[8..];
+        Self::deserialize(&mut slice).map_err(|_| DeepCloneError::InvalidAccountData.into())
+    }
+
+    pub fn pack(&self, dst: &mut [u8]) -> Result<(), ProgramError> {
+        if dst.len() < Self::SPACE {
+            return Err(DeepCloneError::InvalidAccountData.into());
+        }
+        dst.fill(0);
+        dst[..8].copy_from_slice(&DISC_HALVING_VAULT);
         let bytes = borsh::to_vec(self).map_err(|_| DeepCloneError::InvalidAccountData)?;
         if 8 + bytes.len() > dst.len() {
             return Err(DeepCloneError::InvalidAccountData.into());

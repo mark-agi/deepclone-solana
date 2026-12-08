@@ -1,6 +1,7 @@
 use borsh::BorshDeserialize;
 use solana_program::{
     account_info::{next_account_info, AccountInfo},
+    clock::Clock,
     entrypoint::ProgramResult,
     msg,
     program::{invoke, invoke_signed},
@@ -20,13 +21,14 @@ use crate::{
     error::DeepCloneError,
     instruction::DeepCloneInstruction,
     math::{
-        compute_creation_cost, constant_product_out, safe_burn_amount, split_bps, DCLONE_DECIMALS,
-        DCLONE_GENESIS_SUPPLY,
+        compute_creation_cost, compute_halving_vested, constant_product_out, safe_burn_amount,
+        split_bps, DCLONE_DECIMALS, DCLONE_GENESIS_SUPPLY,
     },
     state::{
-        ClonePool, ProtocolState, StablePool, CLONE_DCLONE_VAULT_SEED, CLONE_FEE_VAULT_SEED,
-        CLONE_MINT_SEED, CLONE_POOL_SEED, CLONE_TOKEN_VAULT_SEED, MAX_NAME_LEN, MAX_SYMBOL_LEN,
-        MAX_URI_LEN, PROTOCOL_SEED, STABLE_DCLONE_VAULT_SEED, STABLE_POOL_SEED, STABLE_VAULT_SEED,
+        ClonePool, HalvingVault, ProtocolState, StablePool, CLONE_DCLONE_VAULT_SEED,
+        CLONE_FEE_VAULT_SEED, CLONE_MINT_SEED, CLONE_POOL_SEED, CLONE_TOKEN_VAULT_SEED,
+        HALVING_TOKEN_VAULT_SEED, HALVING_VAULT_SEED, MAX_NAME_LEN, MAX_SYMBOL_LEN, MAX_URI_LEN,
+        PROTOCOL_SEED, STABLE_DCLONE_VAULT_SEED, STABLE_POOL_SEED, STABLE_VAULT_SEED,
     },
 };
 
@@ -104,6 +106,23 @@ pub fn process_instruction(
             process_pay_for_usage(program_id, accounts, amount_dclone)
         }
         DeepCloneInstruction::ClaimCreatorFees => process_claim_creator_fees(program_id, accounts),
+        DeepCloneInstruction::InitializeHalvingVault {
+            vault_id_hash,
+            total_locked,
+            epoch_duration_secs,
+        } => process_initialize_halving_vault(
+            program_id,
+            accounts,
+            vault_id_hash,
+            total_locked,
+            epoch_duration_secs,
+        ),
+        DeepCloneInstruction::ClaimHalvingRelease => {
+            process_claim_halving_release(program_id, accounts)
+        }
+        DeepCloneInstruction::TransferHalvingBeneficiary => {
+            process_transfer_halving_beneficiary(program_id, accounts)
+        }
     }
 }
 
@@ -1609,5 +1628,235 @@ fn process_claim_creator_fees(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
     )?;
 
     msg!("Creator claimed {} $DCLONE in fees", fee_vault.amount);
+    Ok(())
+}
+
+fn process_initialize_halving_vault(
+    program_id: &Pubkey,
+    accounts: &[AccountInfo],
+    vault_id_hash: [u8; 32],
+    total_locked: u64,
+    epoch_duration_secs: u64,
+) -> ProgramResult {
+    let acc = &mut accounts.iter();
+    let funder = next_account_info(acc)?;
+    let protocol_pda = next_account_info(acc)?;
+    let dclone_mint_acc = next_account_info(acc)?;
+    let beneficiary = next_account_info(acc)?;
+    let halving_vault_pda = next_account_info(acc)?;
+    let halving_token_vault_pda = next_account_info(acc)?;
+    let funder_dclone_ata = next_account_info(acc)?;
+    let token_program = next_account_info(acc)?;
+    let system_program = next_account_info(acc)?;
+
+    if !funder.is_signer {
+        return Err(DeepCloneError::Unauthorized.into());
+    }
+    assert_token_program(token_program)?;
+    if total_locked == 0 || epoch_duration_secs == 0 {
+        return Err(DeepCloneError::InvalidParameter.into());
+    }
+    if protocol_pda.owner != program_id {
+        return Err(DeepCloneError::InvalidPda.into());
+    }
+    let protocol = ProtocolState::unpack(&protocol_pda.try_borrow_data()?)?;
+    if &protocol.dclone_mint != dclone_mint_acc.key {
+        return Err(DeepCloneError::InvalidTokenAccount.into());
+    }
+    let _ = unpack_token_account(funder_dclone_ata, dclone_mint_acc.key, Some(funder.key))?;
+
+    let (expected_vault, vault_bump) = Pubkey::find_program_address(
+        &[HALVING_VAULT_SEED, protocol_pda.key.as_ref(), &vault_id_hash],
+        program_id,
+    );
+    let (expected_token_vault, token_vault_bump) = Pubkey::find_program_address(
+        &[HALVING_TOKEN_VAULT_SEED, halving_vault_pda.key.as_ref()],
+        program_id,
+    );
+    if halving_vault_pda.key != &expected_vault
+        || halving_token_vault_pda.key != &expected_token_vault
+    {
+        return Err(DeepCloneError::InvalidPda.into());
+    }
+    if !halving_vault_pda.data_is_empty() {
+        return Err(DeepCloneError::AlreadyInitialized.into());
+    }
+
+    let rent = Rent::get()?;
+    invoke_signed(
+        &system_instruction::create_account(
+            funder.key,
+            halving_vault_pda.key,
+            rent.minimum_balance(HalvingVault::SPACE),
+            HalvingVault::SPACE as u64,
+            program_id,
+        ),
+        &[funder.clone(), halving_vault_pda.clone(), system_program.clone()],
+        &[&[
+            HALVING_VAULT_SEED,
+            protocol_pda.key.as_ref(),
+            &vault_id_hash,
+            &[vault_bump],
+        ]],
+    )?;
+
+    create_pda_token_account_v3(
+        funder,
+        halving_token_vault_pda,
+        dclone_mint_acc,
+        halving_vault_pda.key,
+        token_program,
+        system_program,
+        &[
+            HALVING_TOKEN_VAULT_SEED,
+            halving_vault_pda.key.as_ref(),
+            &[token_vault_bump],
+        ],
+    )?;
+
+    invoke(
+        &token_ix::transfer(
+            token_program.key,
+            funder_dclone_ata.key,
+            halving_token_vault_pda.key,
+            funder.key,
+            &[],
+            total_locked,
+        )?,
+        &[
+            funder_dclone_ata.clone(),
+            halving_token_vault_pda.clone(),
+            funder.clone(),
+            token_program.clone(),
+        ],
+    )?;
+
+    let clock = Clock::get()?;
+    let vault = HalvingVault {
+        bump: vault_bump,
+        protocol: *protocol_pda.key,
+        beneficiary: *beneficiary.key,
+        vault_id_hash,
+        token_vault: *halving_token_vault_pda.key,
+        total_locked,
+        total_released: 0,
+        start_timestamp: clock.unix_timestamp,
+        epoch_duration_secs,
+    };
+    vault.pack(&mut halving_vault_pda.try_borrow_mut_data()?)?;
+    msg!(
+        "BTC HalvingVault locked {} $DCLONE (epoch={}s, beneficiary={})",
+        total_locked,
+        epoch_duration_secs,
+        beneficiary.key
+    );
+    Ok(())
+}
+
+fn process_claim_halving_release(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
+    let acc = &mut accounts.iter();
+    let beneficiary = next_account_info(acc)?;
+    let halving_vault_pda = next_account_info(acc)?;
+    let halving_token_vault_pda = next_account_info(acc)?;
+    let beneficiary_dclone_ata = next_account_info(acc)?;
+    let token_program = next_account_info(acc)?;
+
+    if !beneficiary.is_signer {
+        return Err(DeepCloneError::Unauthorized.into());
+    }
+    assert_token_program(token_program)?;
+    if halving_vault_pda.owner != program_id {
+        return Err(DeepCloneError::InvalidPda.into());
+    }
+
+    let mut vault = HalvingVault::unpack(&halving_vault_pda.try_borrow_data()?)?;
+    if &vault.beneficiary != beneficiary.key || &vault.token_vault != halving_token_vault_pda.key {
+        return Err(DeepCloneError::Unauthorized.into());
+    }
+
+    let token_vault = TokenAccount::unpack(&halving_token_vault_pda.try_borrow_data()?)
+        .map_err(|_| DeepCloneError::InvalidTokenAccount)?;
+    if token_vault.owner != *halving_vault_pda.key {
+        return Err(DeepCloneError::InvalidTokenAccount.into());
+    }
+    let _ = unpack_token_account(beneficiary_dclone_ata, &token_vault.mint, Some(beneficiary.key))?;
+
+    let now = Clock::get()?.unix_timestamp;
+    let elapsed = if now > vault.start_timestamp {
+        (now - vault.start_timestamp) as u64
+    } else {
+        0
+    };
+    let vested = compute_halving_vested(vault.total_locked, elapsed, vault.epoch_duration_secs)?;
+    let claimable = vested
+        .saturating_sub(vault.total_released)
+        .min(token_vault.amount);
+    if claimable == 0 {
+        return Err(DeepCloneError::NothingToRelease.into());
+    }
+
+    let vault_seeds = &[
+        HALVING_VAULT_SEED,
+        vault.protocol.as_ref(),
+        &vault.vault_id_hash,
+        &[vault.bump],
+    ];
+    invoke_signed(
+        &token_ix::transfer(
+            token_program.key,
+            halving_token_vault_pda.key,
+            beneficiary_dclone_ata.key,
+            halving_vault_pda.key,
+            &[],
+            claimable,
+        )?,
+        &[
+            halving_token_vault_pda.clone(),
+            beneficiary_dclone_ata.clone(),
+            halving_vault_pda.clone(),
+            token_program.clone(),
+        ],
+        &[vault_seeds],
+    )?;
+
+    vault.total_released = vault
+        .total_released
+        .checked_add(claimable)
+        .ok_or(DeepCloneError::MathOverflow)?;
+    vault.pack(&mut halving_vault_pda.try_borrow_mut_data()?)?;
+    msg!(
+        "BTC HalvingVault released {} $DCLONE (total_released={}/{})",
+        claimable,
+        vault.total_released,
+        vault.total_locked
+    );
+    Ok(())
+}
+
+fn process_transfer_halving_beneficiary(
+    program_id: &Pubkey,
+    accounts: &[AccountInfo],
+) -> ProgramResult {
+    let acc = &mut accounts.iter();
+    let current_beneficiary = next_account_info(acc)?;
+    let halving_vault_pda = next_account_info(acc)?;
+    let new_beneficiary = next_account_info(acc)?;
+
+    if !current_beneficiary.is_signer {
+        return Err(DeepCloneError::Unauthorized.into());
+    }
+    if halving_vault_pda.owner != program_id {
+        return Err(DeepCloneError::InvalidPda.into());
+    }
+    let mut vault = HalvingVault::unpack(&halving_vault_pda.try_borrow_data()?)?;
+    if &vault.beneficiary != current_beneficiary.key {
+        return Err(DeepCloneError::Unauthorized.into());
+    }
+    vault.beneficiary = *new_beneficiary.key;
+    vault.pack(&mut halving_vault_pda.try_borrow_mut_data()?)?;
+    msg!(
+        "BTC HalvingVault beneficiary transferred to {}",
+        new_beneficiary.key
+    );
     Ok(())
 }

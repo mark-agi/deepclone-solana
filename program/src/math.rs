@@ -77,6 +77,56 @@ pub fn constant_product_out(
     u64::try_from(out).map_err(|_| DeepCloneError::MathOverflow)
 }
 
+/// Pure Bitcoin-style geometric halving release curve:
+/// - Epoch 0 (`[0, T)`): linearly unlocks `total_locked / 2` (50%)
+/// - Epoch 1 (`[T, 2T)`): linearly unlocks `total_locked / 4` (25%)
+/// - Epoch k (`[kT, (k+1)T)`): linearly unlocks `total_locked / 2^(k+1)`
+/// Never exceeds `total_locked`, and nobody can accelerate unlocks ahead of the clock.
+pub fn compute_halving_vested(
+    total_locked: u64,
+    elapsed_secs: u64,
+    epoch_duration_secs: u64,
+) -> Result<u64, DeepCloneError> {
+    if epoch_duration_secs == 0 {
+        return Err(DeepCloneError::InvalidParameter);
+    }
+    if total_locked == 0 || elapsed_secs == 0 {
+        return Ok(0);
+    }
+    let epoch = elapsed_secs / epoch_duration_secs;
+    if epoch >= 63 {
+        return Ok(total_locked);
+    }
+    let in_epoch_secs = elapsed_secs % epoch_duration_secs;
+
+    let mut vested: u128 = 0;
+    let mut remaining: u128 = total_locked as u128;
+
+    for _ in 0..epoch {
+        let epoch_alloc = remaining / 2;
+        vested = vested
+            .checked_add(epoch_alloc)
+            .ok_or(DeepCloneError::MathOverflow)?;
+        remaining = remaining
+            .checked_sub(epoch_alloc)
+            .ok_or(DeepCloneError::MathOverflow)?;
+    }
+
+    // Current epoch linear accrual of `remaining / 2`
+    let current_epoch_alloc = remaining / 2;
+    let partial = current_epoch_alloc
+        .checked_mul(in_epoch_secs as u128)
+        .ok_or(DeepCloneError::MathOverflow)?
+        / (epoch_duration_secs as u128);
+
+    let total_vested = vested
+        .checked_add(partial)
+        .ok_or(DeepCloneError::MathOverflow)?
+        .min(total_locked as u128);
+
+    u64::try_from(total_vested).map_err(|_| DeepCloneError::MathOverflow)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,5 +190,24 @@ mod tests {
         let new_k = ((reserve_in + amount_in) as u128) * ((reserve_out - out) as u128);
         assert!(new_k >= old_k);
         assert!(out < reserve_out);
+    }
+
+    #[test]
+    fn test_btc_halving_vault_vesting_curve() {
+        let locked = 10_500_000 * 100_000_000u64; // 10.5M $DCLONE (50% of 21M)
+        let epoch = 126_144_000u64; // 4 years in seconds
+
+        // At t=0: 0 released
+        assert_eq!(compute_halving_vested(locked, 0, epoch).unwrap(), 0);
+        // Halfway through Epoch 0 (Year 2): 25% of vault unlocked
+        assert_eq!(compute_halving_vested(locked, epoch / 2, epoch).unwrap(), locked / 4);
+        // End of Epoch 0 (Year 4): 50% unlocked
+        assert_eq!(compute_halving_vested(locked, epoch, epoch).unwrap(), locked / 2);
+        // End of Epoch 1 (Year 8): 75% unlocked (50% + 25%)
+        assert_eq!(compute_halving_vested(locked, epoch * 2, epoch).unwrap(), (locked * 3) / 4);
+        // End of Epoch 2 (Year 12): 87.5% unlocked
+        assert_eq!(compute_halving_vested(locked, epoch * 3, epoch).unwrap(), (locked * 7) / 8);
+        // Always strictly <= total_locked
+        assert_eq!(compute_halving_vested(locked, epoch * 70, epoch).unwrap(), locked);
     }
 }

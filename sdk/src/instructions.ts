@@ -6,7 +6,12 @@ import {
 } from "@solana/web3.js";
 import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import { BorshWriter } from "./codec.js";
-import { deriveClonePoolPdas, deriveProtocolPda, deriveStablePoolPdas } from "./state.js";
+import {
+  deriveClonePoolPdas,
+  deriveHalvingVaultPdas,
+  deriveProtocolPda,
+  deriveStablePoolPdas,
+} from "./state.js";
 
 export function buildInitializeProtocolIx(params: {
   programId: PublicKey;
@@ -353,6 +358,103 @@ export function buildClaimCreatorFeesIx(params: {
       { pubkey: creatorFeeVault, isSigner: false, isWritable: true },
       { pubkey: params.creatorDcloneAta, isSigner: false, isWritable: true },
       { pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
+    ],
+    data,
+  });
+}
+
+export function buildInitializeHalvingVaultIx(params: {
+  programId: PublicKey;
+  funder: PublicKey;
+  dcloneMint: PublicKey;
+  beneficiary: PublicKey;
+  funderDcloneAta: PublicKey;
+  vaultIdHash: Uint8Array;
+  totalLocked: bigint;
+  epochDurationSecs: bigint;
+}): TransactionInstruction {
+  const [protocolPda] = deriveProtocolPda(params.programId, params.dcloneMint);
+  const { halvingVault, tokenVault } = deriveHalvingVaultPdas(
+    params.programId,
+    protocolPda,
+    params.vaultIdHash
+  );
+
+  const data = new BorshWriter()
+    .u8(9)
+    .fixedBytes(params.vaultIdHash, 32)
+    .u64(params.totalLocked)
+    .u64(params.epochDurationSecs)
+    .toBuffer();
+
+  return new TransactionInstruction({
+    programId: params.programId,
+    keys: [
+      { pubkey: params.funder, isSigner: true, isWritable: true },
+      { pubkey: protocolPda, isSigner: false, isWritable: false },
+      { pubkey: params.dcloneMint, isSigner: false, isWritable: false },
+      { pubkey: params.beneficiary, isSigner: false, isWritable: false },
+      { pubkey: halvingVault, isSigner: false, isWritable: true },
+      { pubkey: tokenVault, isSigner: false, isWritable: true },
+      { pubkey: params.funderDcloneAta, isSigner: false, isWritable: true },
+      { pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
+      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+    ],
+    data,
+  });
+}
+
+export function buildClaimHalvingReleaseIx(params: {
+  programId: PublicKey;
+  beneficiary: PublicKey;
+  dcloneMint: PublicKey;
+  vaultIdHash: Uint8Array;
+  beneficiaryDcloneAta: PublicKey;
+}): TransactionInstruction {
+  const [protocolPda] = deriveProtocolPda(params.programId, params.dcloneMint);
+  const { halvingVault, tokenVault } = deriveHalvingVaultPdas(
+    params.programId,
+    protocolPda,
+    params.vaultIdHash
+  );
+
+  const data = new BorshWriter().u8(10).toBuffer();
+
+  return new TransactionInstruction({
+    programId: params.programId,
+    keys: [
+      { pubkey: params.beneficiary, isSigner: true, isWritable: false },
+      { pubkey: halvingVault, isSigner: false, isWritable: true },
+      { pubkey: tokenVault, isSigner: false, isWritable: true },
+      { pubkey: params.beneficiaryDcloneAta, isSigner: false, isWritable: true },
+      { pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
+    ],
+    data,
+  });
+}
+
+export function buildTransferHalvingBeneficiaryIx(params: {
+  programId: PublicKey;
+  currentBeneficiary: PublicKey;
+  newBeneficiary: PublicKey;
+  dcloneMint: PublicKey;
+  vaultIdHash: Uint8Array;
+}): TransactionInstruction {
+  const [protocolPda] = deriveProtocolPda(params.programId, params.dcloneMint);
+  const { halvingVault } = deriveHalvingVaultPdas(
+    params.programId,
+    protocolPda,
+    params.vaultIdHash
+  );
+
+  const data = new BorshWriter().u8(11).toBuffer();
+
+  return new TransactionInstruction({
+    programId: params.programId,
+    keys: [
+      { pubkey: params.currentBeneficiary, isSigner: true, isWritable: false },
+      { pubkey: halvingVault, isSigner: false, isWritable: true },
+      { pubkey: params.newBeneficiary, isSigner: false, isWritable: false },
     ],
     data,
   });

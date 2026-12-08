@@ -1048,7 +1048,9 @@ export default function App() {
             </div>
             {[
               ["Program ID (智能合约)", DEPLOYMENT.programId],
-              ["$DCLONE 母币 Mint (21M)", DEPLOYMENT.dcloneMint],
+              ["$DCLONE 母币 Mint (21M 硬顶)", DEPLOYMENT.dcloneMint],
+              ["BTC 4 年减半锁仓金库 (10.5M / 50%)", DEPLOYMENT.halvingVault?.vaultPda || DEPLOYMENT.protocolPda],
+              ["创世主地址 (硬件钱包承接)", DEPLOYMENT.genesisTreasuryAddress || DEPLOYMENT.deployer],
               ["Mock USDC Mint", DEPLOYMENT.usdcMint],
               ["Protocol State PDA", DEPLOYMENT.protocolPda],
               ["USDC/$DCLONE Pool PDA", DEPLOYMENT.stablePoolPda],
