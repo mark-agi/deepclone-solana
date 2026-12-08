@@ -21,8 +21,8 @@ use crate::{
     error::DeepCloneError,
     instruction::DeepCloneInstruction,
     math::{
-        compute_creation_cost, compute_halving_vested, constant_product_out, safe_burn_amount,
-        split_bps, DCLONE_DECIMALS, DCLONE_GENESIS_SUPPLY,
+        compute_asymptotic_tail_burn, compute_creation_cost, compute_halving_vested,
+        constant_product_out, split_bps, DCLONE_DECIMALS, DCLONE_GENESIS_SUPPLY,
     },
     state::{
         ClonePool, HalvingVault, ProtocolState, StablePool, CLONE_DCLONE_VAULT_SEED,
@@ -746,10 +746,11 @@ fn process_create_clone_token(
         protocol.total_clones,
     )?;
     let requested_burn = split_bps(required_cost, protocol.create_burn_bps)?;
-    let (actual_burn, _overflow) = safe_burn_amount(
+    let (actual_burn, _tail_redirect) = compute_asymptotic_tail_burn(
         dclone_mint.supply,
-        requested_burn,
+        DCLONE_GENESIS_SUPPLY,
         protocol.dclone_min_supply_floor,
+        requested_burn,
     );
     let lock_amount = required_cost
         .checked_sub(actual_burn)
@@ -1027,10 +1028,11 @@ fn process_buy_clone_token(
     let burn_req = fee_dclone
         .checked_sub(creator_base)
         .ok_or(DeepCloneError::MathOverflow)?;
-    let (actual_burn, overflow) = safe_burn_amount(
+    let (actual_burn, overflow) = compute_asymptotic_tail_burn(
         dclone_mint.supply,
-        burn_req,
+        DCLONE_GENESIS_SUPPLY,
         protocol.dclone_min_supply_floor,
+        burn_req,
     );
     let creator_fee = creator_base
         .checked_add(overflow)
@@ -1222,10 +1224,11 @@ fn process_sell_clone_token(
     let burn_req = fee_dclone
         .checked_sub(creator_base)
         .ok_or(DeepCloneError::MathOverflow)?;
-    let (actual_burn, overflow) = safe_burn_amount(
+    let (actual_burn, overflow) = compute_asymptotic_tail_burn(
         dclone_mint.supply,
-        burn_req,
+        DCLONE_GENESIS_SUPPLY,
         protocol.dclone_min_supply_floor,
+        burn_req,
     );
     let creator_fee = creator_base
         .checked_add(overflow)
@@ -1409,11 +1412,12 @@ fn process_pay_for_usage(
         .and_then(|v| v.checked_sub(clone_buyback_req))
         .ok_or(DeepCloneError::MathOverflow)?;
 
-    // Floor-guarded $DCLONE burn
-    let (actual_dclone_burn, dclone_overflow) = safe_burn_amount(
+    // Satoshi Asymptotic Tail-guarded $DCLONE burn (100x+ brake inside final 10%, redirecting 99%+ to relay/creator loop)
+    let (actual_dclone_burn, dclone_overflow) = compute_asymptotic_tail_burn(
         dclone_mint.supply,
-        dclone_burn_req,
+        DCLONE_GENESIS_SUPPLY,
         protocol.dclone_min_supply_floor,
+        dclone_burn_req,
     );
     let mut creator_total = creator_base
         .checked_add(dclone_overflow)

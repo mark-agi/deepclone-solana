@@ -1213,14 +1213,14 @@ export default function App() {
                 <span>智能体建造成本可先免费开放，稳定期后硬件钱包可永久放弃升级权</span>
               </div>
               <div className="split-row">
-                <span className="muted">克制自助领体验币</span>
+                <span className="muted">首轮 GitHub 小额领币池</span>
                 <a
                   className="link"
                   href="https://github.com/mark-agi/deepclone-solana/blob/main/CLAIM_AIRDROP.md"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  GitHub 公开小额自愿领取（不乱空投） <ExternalLink size={12} />
+                  首轮 0.05%（10,500 枚硬顶 · 每人 50 次对话） <ExternalLink size={12} />
                 </a>
               </div>
               <div className="split-row">

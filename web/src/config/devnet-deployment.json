@@ -67,7 +67,8 @@
     "atomicUsdcBuyAtlas": "2DYfascxxxaRWS9AoqWyCvCQyhNxcg7vUJsHVLGhT5Ya2r2v5XzzdJjYHGVw3mq567t6MLfL4LKDiGnpwByENFsi",
     "aiUsageDoubleBurn": "5qAao32x7ugEkWekRZV6aNeaDEJoJFC8edNXV7VC462BVY4FquKVYm7LUNr29A9Lw6jaKpppcNKhrB9NCUgN5Bgz",
     "claimCreatorFees": "4aLmBkutYB2nQTxU8LCeZYsZXm55ivv97bzzGFS8H1C7iJpmQeNJXkNET56sxWzTt4UydKU4sLJR7EkcJhvrPhQM",
-    "sweepToHardwareAndHandoffVault": "GznTYkxRxqsCxnTPNjPdrSMmQ8hW6vF2so2qgeMKvksVHw3JLwSuKEn1h9yLHcoj7zABoxAW5fMi4dt5uZivANc"
+    "sweepToHardwareAndHandoffVault": "GznTYkxRxqsCxnTPNjPdrSMmQ8hW6vF2so2qgeMKvksVHw3JLwSuKEn1h9yLHcoj7zABoxAW5fMi4dt5uZivANc",
+    "upgradeProgramV14": "2Jjz3vJ8GLX9VdM2VwoKf5T7D5kGDe1WssaMZHDytUfAPEdwB8YiUqAYQCDUr9TZtUon2Lawy7FXYvGnwjLpF4zs"
   },
   "hardwareWallet": "3YPErnU52Y8VXSFzT7Uhu4ZMfechnUrncMxJZwD3HUQP",
   "hardwareWalletBalanceDclone": "800000000000000",
@@ -81,5 +82,6 @@
     "metadataTx": "5Ageq1CFnN79GGgCk4ZnCxAhpGAzpNR3AKkFYtiADfZqkEzBWYCXUEN2JLBEHgMTAWaY1GcXALzZcdxwrYZnXVQW",
     "revokeMintTx": "4QyxAsSAwy7xaaLgGTag5rbHW3qPjSXN3cVk6WiSp7tUsTAE1riujq7Bnp8hwT36Xu1FBLEkK7u68j9VqVdwg9Nf",
     "solscanUrl": "https://solscan.io/token/CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2?cluster=devnet"
-  }
+  },
+  "contractVersion": "v1.4-satoshi-asymptotic-tail"
 }

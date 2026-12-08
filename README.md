@@ -36,7 +36,7 @@ Access to authentic human judgment, voice, and accumulated life wisdom becomes r
   - **Era 2 (`≤ 10%`, `≤ 2,100,000 $DCLONE` — Never Stops, Never Burns to Zero)**: Instead of freezing flat, supply enters a **Satoshi-style quadratic-asymptotic exponential decay tail** (`burn_tail = burn_base × (S / S_max)²`, verified in Rust `program/src/math.rs`):
     - Immediately slows **100×** at `10%` (`99%+` circulates to compute relay & creators);
     - `10% → 5%` requires **`\$133.3B`** more AI compute; `5% → 2.5%` requires **`\$266.7B`**; `1% → 0.1%` requires **`\$12T`**; approaching `0` requires **infinite (`∞`)** compute!
-- **Flexible Agent Publishing & Opt-In Devnet Trial Claim**: Core burn anchors on conversations; agent publishing stays flexible at the app layer (can start FREE `0`). Zero unsolicited airdrops—friends can self-serve claim `50 $DCLONE` on Devnet via **[CLAIM_AIRDROP.md](./CLAIM_AIRDROP.md)**.
+- **Flexible Agent Publishing & Wave-1 `0.05%` Opt-In GitHub Pool**: Core burn anchors on conversations; agent publishing stays flexible at the app layer (can start FREE `0`). On [mydeepclone.com](https://mydeepclone.com), signed-in users get **3 free trial turns (`GPT-6.2 Sol` only)**—then upgrade membership OR bypass membership with `$DCLONE` at permanent 50% off across Claude / GPT / Gemini (compliant regions only). Wave-1 GitHub self-serve pool is strictly capped at **`0.05%` (`10,500 $DCLONE`)** with **`1 $DCLONE` (`≈ 50 conversations`)** per opt-in tester via **[CLAIM_AIRDROP.md](./CLAIM_AIRDROP.md)**.
 
 ---
 
@@ -44,7 +44,7 @@ Access to authentic human judgment, voice, and accumulated life wisdom becomes r
 
 | Component | Devnet Address | Verification |
 | --- | --- | --- |
-| **Smart Contract (`deepclone_factory`, SBPF v3)** | `FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273` | [Solscan](https://solscan.io/account/FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273?cluster=devnet) |
+| **Smart Contract (`deepclone_factory`, SBPF v3 · v1.4 Satoshi Tail LIVE)** | `FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273` | [Program](https://solscan.io/account/FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273?cluster=devnet) · [v1.4 Upgrade TX](https://solscan.io/tx/2Jjz3vJ8GLX9VdM2VwoKf5T7D5kGDe1WssaMZHDytUfAPEdwB8YiUqAYQCDUr9TZtUon2Lawy7FXYvGnwjLpF4zs?cluster=devnet) |
 | **Metaplex Branded Mint (`MyDeepClone` / `DCLONE`, Immutable)** | `CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2` | [Solscan](https://solscan.io/token/CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2?cluster=devnet) |
 | **Active Protocol `$DCLONE` Mint (`Mint=None`, `Freeze=None`)** | `5bFG2XduYYaAQRcuoHDEq3e97qFuSwgHfJ3v2STsdazQ` | [Solscan](https://solscan.io/account/5bFG2XduYYaAQRcuoHDEq3e97qFuSwgHfJ3v2STsdazQ?cluster=devnet) |
 | **BTC 4-Year Halving Lock Vault PDA (`10,500,000 $DCLONE`)** | `2en15ovCnBUCsi5tKe1iocXmma3oc7whRRjBr6SpQBi4` | [Solscan](https://solscan.io/account/2en15ovCnBUCsi5tKe1iocXmma3oc7whRRjBr6SpQBi4?cluster=devnet) |
@@ -84,8 +84,8 @@ cd .. && npm run test:local
 # 4. Run interactive Web Workbench connected live to Solana Devnet
 cd web && npm run dev
 
-# 5. Direct Devnet friend / early-creator experience airdrop (supports --dry-run)
-npm run airdrop:friends -- --to <RECIPIENT_SOLANA_ADDRESS> --amount 50 --dry-run
+# 5. Direct Devnet Wave-1 trial dispatch (0.05% = 10,500 hard cap, defaults to 1 $DCLONE ≈ 50 chats)
+npm run airdrop:friends -- --to <RECIPIENT_SOLANA_ADDRESS> --dry-run
 ```
 
 ---

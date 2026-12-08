@@ -86,10 +86,16 @@ pub fn compute_asymptotic_tail_burn(
         return (above + tail_part, tail_redirect);
     }
 
-    // Inside final 10% Satoshi Asymptotic Tail: burn = requested * (S / S_max)^2
-    let ratio_e9 = (current_supply as u128) * SCALE / (genesis_supply as u128);
+    // Inside final 10% Satoshi Asymptotic Tail:
+    // `burn = requested * 0.01 * (S / tail_threshold)^2`
+    // When `tail_threshold = 10% * S_max = 2,100,000`, this equals `requested * (S / S_max)^2` identically!
+    if tail_threshold == 0 {
+        return (0, requested_burn);
+    }
+    let ratio_e9 = (current_supply as u128) * SCALE / (tail_threshold as u128);
     let ratio_sq_e9 = (ratio_e9 * ratio_e9) / SCALE;
-    let raw_tail = ((requested_burn as u128) * ratio_sq_e9 / SCALE) as u64;
+    // 100x tail brake (`div 100`) at threshold, decaying quadratically toward 0 forever
+    let raw_tail = ((requested_burn as u128) * ratio_sq_e9 / (SCALE * 100)) as u64;
     let max_burnable = current_supply.saturating_sub(INDESTRUCTIBLE_SEED);
     let actual_burn = raw_tail.min(requested_burn).min(max_burnable);
     let relay_redirect = requested_burn.saturating_sub(actual_burn);

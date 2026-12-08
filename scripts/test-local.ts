@@ -631,7 +631,9 @@ async function main() {
     );
     assert.equal((await getMint(conn, stressMint)).supply, DCLONE_GENESIS_SUPPLY - 200n * DCLONE_UNIT);
 
-    // Clone #1 (Epoch 0): cost 1000 -> requested burn 200, CLAMPED to 150 at exact floor! Lock 850!
+    // Clone #1 (Epoch 0): cost 1000 -> requested burn 200.
+    // Above 10% threshold = 150 full burn; remaining 50 crosses into Satoshi Asymptotic Tail -> 100x brake = 0.5 burn!
+    // Total burned = 150.5 $DCLONE, locked = 849.5 $DCLONE!
     const h1 = await hashCloneId("stress-1");
     await sendTx(
       conn,
@@ -650,14 +652,15 @@ async function main() {
       ),
       [authority]
     );
-    assert.equal((await getMint(conn, stressMint)).supply, stressFloor, "Supply MUST clamp at exact floor");
     const c1Pool = decodeClonePool(
       (await conn.getAccountInfo(deriveClonePoolPdas(programId, stressProtoPda, h1).clonePool))!.data
     );
-    assert.equal(c1Pool.dcloneBurnedAtCreation, 150n * DCLONE_UNIT);
-    assert.equal(c1Pool.dcloneLockedAtCreation, 850n * DCLONE_UNIT);
+    assert.equal(c1Pool.dcloneBurnedAtCreation, 150_50000000n, "150 above threshold + 0.5 (100x tail brake)");
+    assert.equal(c1Pool.dcloneLockedAtCreation, 849_50000000n);
+    const supplyAfterC1 = (await getMint(conn, stressMint)).supply;
+    assert.equal(supplyAfterC1, stressFloor - 50000000n);
 
-    // Clone #2 (Epoch 1 -> HALVED to 500 $DCLONE!): already at floor -> 0 burn, 500 locked, STILL SUCCEEDS!
+    // Clone #2 (Epoch 1 -> HALVED to 500 $DCLONE!): inside Satoshi Asymptotic Tail -> burns <= 1% (100x slower!), STILL > 0 (never dead-stops)!
     const h2 = await hashCloneId("stress-2");
     await sendTx(
       conn,
@@ -676,12 +679,11 @@ async function main() {
       ),
       [authority]
     );
-    assert.equal((await getMint(conn, stressMint)).supply, stressFloor, "Supply NEVER drops below floor");
     const c2Pool = decodeClonePool(
       (await conn.getAccountInfo(deriveClonePoolPdas(programId, stressProtoPda, h2).clonePool))!.data
     );
-    assert.equal(c2Pool.dcloneBurnedAtCreation, 0n);
-    assert.equal(c2Pool.dcloneLockedAtCreation, 500n * DCLONE_UNIT, "Epoch 1 cost MUST halve to 500!");
+    assert.ok(c2Pool.dcloneBurnedAtCreation > 0n && c2Pool.dcloneBurnedAtCreation <= 1_00000000n, "Asymptotic tail burns >0 and <=1% (100x slower)");
+    assert.equal(c2Pool.dcloneBurnedAtCreation + c2Pool.dcloneLockedAtCreation, 500n * DCLONE_UNIT, "Epoch 1 total cost MUST halve to 500!");
 
     // Clone #3 (Epoch 1 -> 500) & Clone #4 (Epoch 2 -> HALVED again to 250!)
     const h3 = await hashCloneId("stress-3");
@@ -711,10 +713,11 @@ async function main() {
     const c4Pool = decodeClonePool(
       (await conn.getAccountInfo(deriveClonePoolPdas(programId, stressProtoPda, h4).clonePool))!.data
     );
-    assert.equal(c4Pool.dcloneLockedAtCreation, 250n * DCLONE_UNIT, "Epoch 2 cost MUST halve to 250!");
+    assert.equal(c4Pool.dcloneBurnedAtCreation + c4Pool.dcloneLockedAtCreation, 250n * DCLONE_UNIT, "Epoch 2 total cost MUST halve to 250!");
 
-    // PayForUsage while at floor: 0 $DCLONE burned (10% redirected to creator -> creator gets 80%!), supply stays at floor!
+    // PayForUsage inside Satoshi Asymptotic Tail: burns ~0.1 $DCLONE (100x brake!) instead of 10, redirecting 99%+ (~9.9) to creator/relay loop!
     const c2Pdas = deriveClonePoolPdas(programId, stressProtoPda, h2);
+    const supplyBeforeTailUsage = (await getMint(conn, stressMint)).supply;
     await sendTx(
       conn,
       new Transaction().add(
@@ -729,12 +732,14 @@ async function main() {
       ),
       [authority]
     );
-    assert.equal((await getMint(conn, stressMint)).supply, stressFloor, "Usage burn NEVER crosses floor");
+    const supplyAfterTailUsage = (await getMint(conn, stressMint)).supply;
+    const tailUsageBurned = supplyBeforeTailUsage - supplyAfterTailUsage;
+    assert.ok(tailUsageBurned > 0n && tailUsageBurned <= 10_000_000n, "Usage tail burn >0 and <=0.1 DCLONE (100x brake)");
     const c2FeeVault = (await getAccount(conn, c2Pdas.creatorFeeVault)).amount;
-    assert.equal(c2FeeVault, 80n * DCLONE_UNIT, "Overflow 10% burn cleanly redirected to creator (70+10=80)");
+    assert.equal(c2FeeVault, 80n * DCLONE_UNIT - tailUsageBurned, "99%+ of tail burn cleanly redirected to creator/relay circulation loop!");
 
     console.log(
-      "  [PASS] Live Halving (1000 -> 500 -> 250) & Hard Supply Floor clamping + overflow redirection verified!"
+      `  [PASS] Live Halving (1000 -> 500 -> 250) & Satoshi Asymptotic Tail (100x brake: ${formatUnits(tailUsageBurned, 8)} burned, ${formatUnits(c2FeeVault, 8)} to relay/creator) verified!`
     );
 
     // ------------------------------------------------------------------
