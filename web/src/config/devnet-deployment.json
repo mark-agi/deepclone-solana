@@ -5,7 +5,7 @@
   "programId": "FjDJW2xvZXZik5hqu4YN6sXeY91XNWCXXF1q3mfPx273",
   "deployer": "4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY",
   "genesisTreasuryAddress": "4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY",
-  "genesisTreasuryBalanceDclone": "949798749125810",
+  "genesisTreasuryBalanceDclone": "149798749125810",
   "dcloneMint": "5bFG2XduYYaAQRcuoHDEq3e97qFuSwgHfJ3v2STsdazQ",
   "usdcMint": "Cvoon1MtnKcMYywKt699KFgeZVDu6VscrLtsUnMHGxkU",
   "protocolPda": "mo8st6ZAwfDhUqLpnrStzKAHGudiDZ3BSTKXHaHAQqM",
@@ -16,7 +16,7 @@
     "vaultId": "btc-reserve-4yr-v1",
     "vaultPda": "2en15ovCnBUCsi5tKe1iocXmma3oc7whRRjBr6SpQBi4",
     "tokenVaultPda": "DDkdEamvjq7gFXrraf8EQVmrKUcMdiGeZHLL1tR5aMoa",
-    "beneficiary": "4yhhK1vjkQKmKNuUMKMZo3ZaKZtd97wBSgYEXYLNnbZY",
+    "beneficiary": "3YPErnU52Y8VXSFzT7Uhu4ZMfechnUrncMxJZwD3HUQP",
     "totalLocked": "1050000000000000",
     "epochDurationSecs": "126144000",
     "initTx": "2MHAho6zpn7A9UsA59ffDDTELTSDNZUBLXQ13qraZbS4qHAVMN5KG5bVWrVBjowpJnDkyYoWwmJT1CidbyNqndDS"
@@ -66,6 +66,9 @@
     "initBtcHalvingVault": "2MHAho6zpn7A9UsA59ffDDTELTSDNZUBLXQ13qraZbS4qHAVMN5KG5bVWrVBjowpJnDkyYoWwmJT1CidbyNqndDS",
     "atomicUsdcBuyAtlas": "2DYfascxxxaRWS9AoqWyCvCQyhNxcg7vUJsHVLGhT5Ya2r2v5XzzdJjYHGVw3mq567t6MLfL4LKDiGnpwByENFsi",
     "aiUsageDoubleBurn": "5qAao32x7ugEkWekRZV6aNeaDEJoJFC8edNXV7VC462BVY4FquKVYm7LUNr29A9Lw6jaKpppcNKhrB9NCUgN5Bgz",
-    "claimCreatorFees": "4aLmBkutYB2nQTxU8LCeZYsZXm55ivv97bzzGFS8H1C7iJpmQeNJXkNET56sxWzTt4UydKU4sLJR7EkcJhvrPhQM"
-  }
+    "claimCreatorFees": "4aLmBkutYB2nQTxU8LCeZYsZXm55ivv97bzzGFS8H1C7iJpmQeNJXkNET56sxWzTt4UydKU4sLJR7EkcJhvrPhQM",
+    "sweepToHardwareAndHandoffVault": "GznTYkxRxqsCxnTPNjPdrSMmQ8hW6vF2so2qgeMKvksVHw3JLwSuKEn1h9yLHcoj7zABoxAW5fMi4dt5uZivANc"
+  },
+  "hardwareWallet": "3YPErnU52Y8VXSFzT7Uhu4ZMfechnUrncMxJZwD3HUQP",
+  "hardwareWalletBalanceDclone": "800000000000000"
 }
