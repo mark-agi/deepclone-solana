@@ -46,6 +46,19 @@ export interface DeploymentManifest {
     epochDurationSecs: string;
     initTx: string;
   };
+  hardwareWallet?: string;
+  hardwareWalletBalanceDclone?: string;
+  metaplexBrandedMint?: {
+    name: string;
+    symbol: string;
+    uri: string;
+    isMutable: boolean;
+    mint: string;
+    metadataPda: string;
+    metadataTx: string;
+    revokeMintTx: string;
+    solscanUrl: string;
+  };
   verifiedSnapshot: {
     dcloneGenesisSupply: string;
     dcloneLiveSupply: string;

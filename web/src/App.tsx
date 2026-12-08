@@ -52,7 +52,7 @@ import {
   solscanTxUrl,
 } from "./lib/solana";
 
-type TabKey = "market" | "launch" | "swap";
+type TabKey = "market" | "launch" | "swap" | "whitepaper";
 
 export default function App() {
   const [rpcUrl] = useState(DEPLOYMENT.rpcUrl);
@@ -505,12 +505,16 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <div className="brand-icon">DC</div>
+          <img
+            src="/mydeepclone-logo.png"
+            alt="MyDeepClone ($DCLONE)"
+            style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover" }}
+          />
           <div>
-            <h1>DeepClone Protocol · $DCLONE</h1>
+            <h1>MyDeepClone Protocol · $DCLONE</h1>
             <p>
-              Solana BTC 级稀缺母币 + AI 克隆体减半发币与使用通缩工作台（
-              {DEPLOYMENT.network === "localnet" ? "本机 Solana 节点实时读回" : "Devnet 实时链上读回"}
+              Solana BTC 级稀缺母币 + 4 年减半锁仓 + AI 克隆体永久 5 折协议（
+              {DEPLOYMENT.network === "localnet" ? "本机 Solana 节点实时读回" : "公开 Solana Devnet 实时读回"}
               ）
             </p>
           </div>
@@ -727,6 +731,10 @@ export default function App() {
         <button className={`tab ${tab === "swap" ? "active" : ""}`} onClick={() => setTab("swap")}>
           <ArrowRightLeft size={14} style={{ verticalAlign: -2, marginRight: 6 }} />
           USDC ↔ $DCLONE 兑换 &amp; 链上存证
+        </button>
+        <button className={`tab ${tab === "whitepaper" ? "active" : ""}`} onClick={() => setTab("whitepaper")}>
+          <ShieldCheck size={14} style={{ verticalAlign: -2, marginRight: 6 }} />
+          白皮书 v1.0 &amp; Metaplex 命名图标
         </button>
       </div>
 
@@ -1047,12 +1055,12 @@ export default function App() {
               <span>Solana Devnet 实证地址与交易哈希（点击 Solscan 验真）</span>
             </div>
             {[
-              ["Program ID (智能合约)", DEPLOYMENT.programId],
+              ["Program ID (智能合约 SBPF v3)", DEPLOYMENT.programId],
+              ["Metaplex 正式命名图标样本 (MyDeepClone)", DEPLOYMENT.metaplexBrandedMint?.mint || DEPLOYMENT.dcloneMint],
               ["$DCLONE 母币 Mint (21M 硬顶)", DEPLOYMENT.dcloneMint],
               ["BTC 4 年减半锁仓金库 (10.5M / 50%)", DEPLOYMENT.halvingVault?.vaultPda || DEPLOYMENT.protocolPda],
-              ["创世主地址 (硬件钱包承接)", DEPLOYMENT.genesisTreasuryAddress || DEPLOYMENT.deployer],
-              ["Mock USDC Mint", DEPLOYMENT.usdcMint],
-              ["Protocol State PDA", DEPLOYMENT.protocolPda],
+              ["创始人硬件钱包 (8M + 金库受益人)", DEPLOYMENT.hardwareWallet || DEPLOYMENT.deployer],
+              ["早期空投运营池 (~1.5M)", DEPLOYMENT.genesisTreasuryAddress || DEPLOYMENT.deployer],
               ["USDC/$DCLONE Pool PDA", DEPLOYMENT.stablePoolPda],
             ].map(([label, addr]) => (
               <div className="split-row" key={label}>
@@ -1074,6 +1082,87 @@ export default function App() {
                 </a>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: WHITEPAPER & BRANDED METAPLEX PREVIEW */}
+      {tab === "whitepaper" && (
+        <div className="grid-2">
+          <div className="card">
+            <div className="card-title">
+              <span>MyDeepClone ($DCLONE) 官方白皮书 v1.0 核心摘要</span>
+              <span className="pill amber">50 / 30 / 10 / 10</span>
+            </div>
+            <div style={{ display: "flex", gap: 16, alignItems: "center", marginBottom: 16 }}>
+              <img
+                src="/mydeepclone-logo.png"
+                alt="MyDeepClone Official ∞ Logo"
+                style={{ width: 84, height: 84, borderRadius: "50%", border: "1px solid rgba(56,189,248,0.4)" }}
+              />
+              <div>
+                <div style={{ fontSize: 18, fontWeight: 700 }}>MyDeepClone ($DCLONE)</div>
+                <div className="muted" style={{ marginTop: 4, lineHeight: 1.5 }}>
+                  与伟大智慧对话的机会随时间越来越稀缺。$DCLONE 以比特币级 21,000,000 硬顶与程序化链上自毁通缩，
+                  赋能合规区永久 5 折体验、无视会员限制直聊 20+ 公开克隆体与灵活创建个人分身。
+                </div>
+              </div>
+            </div>
+            <div className="split-row">
+              <span>50% · BTC 4 年减半生态锁仓金库 PDA</span>
+              <span className="mono" style={{ color: "#fcd34d" }}>10,500,000 $DCLONE</span>
+            </div>
+            <div className="split-row">
+              <span>30% · 公开 DEX 流动性池 (Raydium/Meteora 锁 LP)</span>
+              <span className="mono" style={{ color: "#38bdf8" }}>6,300,000 $DCLONE</span>
+            </div>
+            <div className="split-row">
+              <span>10% · 创始人/团队长期锁仓 (硬件钱包承接)</span>
+              <span className="mono">2,100,000 $DCLONE</span>
+            </div>
+            <div className="split-row">
+              <span>10% · 早期空投 &amp; 5 折体验推广预留池</span>
+              <span className="mono" style={{ color: "#6ee7b7" }}>2,100,000 $DCLONE</span>
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="card-title">
+              <span>Metaplex 链上正式命名图标 &amp; 两阶段路线图</span>
+            </div>
+            {DEPLOYMENT.metaplexBrandedMint && (
+              <div className="stat-box" style={{ marginBottom: 14 }}>
+                <div className="label">Solana Devnet 不可篡改 Metaplex 元数据已上链验证</div>
+                <div className="mono" style={{ fontSize: 12, marginTop: 6 }}>
+                  Name: <strong>{DEPLOYMENT.metaplexBrandedMint.name}</strong> · Symbol:{" "}
+                  <strong>{DEPLOYMENT.metaplexBrandedMint.symbol}</strong> · Mutable:{" "}
+                  <strong style={{ color: "#6ee7b7" }}>false (永久锁定)</strong>
+                </div>
+                <div style={{ marginTop: 8 }}>
+                  <a
+                    className="link mono"
+                    style={{ fontSize: 12 }}
+                    href={DEPLOYMENT.metaplexBrandedMint.solscanUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Solscan 查看 MyDeepClone ($DCLONE) 命名实链 <ExternalLink size={12} />
+                  </a>
+                </div>
+              </div>
+            )}
+            <div className="split-row">
+              <span className="muted">Phase 1（当前核心）</span>
+              <span>集中全站火力打穿唯一主币 $DCLONE（20+ 公开克隆体永久 5 折）</span>
+            </div>
+            <div className="split-row">
+              <span className="muted">Phase 2（主币起来后）</span>
+              <span>开启子币工厂：首发创始人个人币 + 授权创作者子币（反哺锁毁主币）</span>
+            </div>
+            <div className="split-row">
+              <span className="muted">合规访问机制</span>
+              <span>前后端双路由地区隔离（CN/受限区隐藏）+ 绑钱包强制签字声明</span>
+            </div>
           </div>
         </div>
       )}

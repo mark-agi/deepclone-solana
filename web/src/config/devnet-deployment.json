@@ -70,5 +70,16 @@
     "sweepToHardwareAndHandoffVault": "GznTYkxRxqsCxnTPNjPdrSMmQ8hW6vF2so2qgeMKvksVHw3JLwSuKEn1h9yLHcoj7zABoxAW5fMi4dt5uZivANc"
   },
   "hardwareWallet": "3YPErnU52Y8VXSFzT7Uhu4ZMfechnUrncMxJZwD3HUQP",
-  "hardwareWalletBalanceDclone": "800000000000000"
+  "hardwareWalletBalanceDclone": "800000000000000",
+  "metaplexBrandedMint": {
+    "name": "MyDeepClone",
+    "symbol": "DCLONE",
+    "uri": "https://mydeepclone.com/assets/dclone-metadata.json",
+    "isMutable": false,
+    "mint": "CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2",
+    "metadataPda": "CXZbQa22DfkXNsp3dmu6rqeRR3EaejDgrb87imvaDWm",
+    "metadataTx": "5Ageq1CFnN79GGgCk4ZnCxAhpGAzpNR3AKkFYtiADfZqkEzBWYCXUEN2JLBEHgMTAWaY1GcXALzZcdxwrYZnXVQW",
+    "revokeMintTx": "4QyxAsSAwy7xaaLgGTag5rbHW3qPjSXN3cVk6WiSp7tUsTAE1riujq7Bnp8hwT36Xu1FBLEkK7u68j9VqVdwg9Nf",
+    "solscanUrl": "https://solscan.io/token/CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2?cluster=devnet"
+  }
 }

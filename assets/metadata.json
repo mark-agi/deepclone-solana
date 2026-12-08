@@ -1,0 +1,21 @@
+{
+  "name": "MyDeepClone",
+  "symbol": "DCLONE",
+  "description": "MyDeepClone ($DCLONE) is a Bitcoin-grade scarce utility protocol on Solana (21,000,000 hard cap, Mint & Freeze permanently revoked, 50% locked in a 4-year BTC halving vault, 10% unburnable supply floor). Pay with $DCLONE to enjoy permanent 50% off standard USDC AI clone rates, direct membership-free access to 20+ public clones, and flexible personal clone creation.",
+  "image": "https://mydeepclone.com/assets/mydeepclone-logo-1024.png",
+  "external_url": "https://mydeepclone.com",
+  "attributes": [
+    { "trait_type": "Hard Cap", "value": "21,000,000 DCLONE" },
+    { "trait_type": "Decimals", "value": "8 (BTC Satoshi Precision)" },
+    { "trait_type": "Mint Authority", "value": "REVOKED (None)" },
+    { "trait_type": "Freeze Authority", "value": "REVOKED (None)" },
+    { "trait_type": "BTC 4-Yr Halving Lock", "value": "50% (10,500,000 DCLONE)" },
+    { "trait_type": "Unburnable Supply Floor", "value": "10% (2,100,000 DCLONE)" },
+    { "trait_type": "Utility Discount", "value": "Permanent 50% Off Standard USDC Rates" }
+  ],
+  "extensions": {
+    "website": "https://mydeepclone.com",
+    "twitter": "https://x.com/mydeepclone",
+    "github": "https://github.com/mydeepclone/deepclone-solana"
+  }
+}
