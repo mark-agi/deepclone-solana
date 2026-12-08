@@ -48,6 +48,54 @@ pub fn safe_burn_amount(current_supply: u64, requested_burn: u64, min_floor: u64
     (actual_burn, overflow_redirect)
 }
 
+/// v1.3 Satoshi Asymptotic Tail Burn (Final 10% <= 2,100,000 $DCLONE):
+/// - Above `tail_threshold` (10% = 2,100,000 $DCLONE): full `requested_burn` applies cleanly.
+/// - Once `current_supply <= tail_threshold`: burn rate does NOT dead-stop; instead it enters
+///   quadratic-asymptotic exponential slowdown `burn_tail = requested_burn * (S / S_max)^2`:
+///     * At 10% (2.1M): 100x slower (1% of base rate), 99%+ circulates to API compute relay & creators
+///     * At 5% (1.05M): 400x slower (0.25% of base rate)
+///     * At 1% (210k): 10,000x slower (0.01% of base rate)
+///     * Approaching 0: mathematically requires infinite AI compute, never exhausting supply.
+/// Returns `(actual_burn, relay_circulation_redirect)` in cSat (`1 DCLONE = 100,000,000 cSat`).
+pub fn compute_asymptotic_tail_burn(
+    current_supply: u64,
+    genesis_supply: u64,
+    tail_threshold: u64,
+    requested_burn: u64,
+) -> (u64, u64) {
+    const SCALE: u128 = 1_000_000_000;
+    const INDESTRUCTIBLE_SEED: u64 = 100_000_000; // 1.00000000 DCLONE eternal seed
+
+    if requested_burn == 0 || genesis_supply == 0 || current_supply <= INDESTRUCTIBLE_SEED {
+        return (0, requested_burn);
+    }
+
+    if current_supply > tail_threshold {
+        // Above 10% transition threshold: burn normally up to threshold, then tail-decay any remainder
+        let above = current_supply - tail_threshold;
+        if requested_burn <= above {
+            return (requested_burn, 0);
+        }
+        let remainder = requested_burn - above;
+        let (tail_part, tail_redirect) = compute_asymptotic_tail_burn(
+            tail_threshold,
+            genesis_supply,
+            tail_threshold,
+            remainder,
+        );
+        return (above + tail_part, tail_redirect);
+    }
+
+    // Inside final 10% Satoshi Asymptotic Tail: burn = requested * (S / S_max)^2
+    let ratio_e9 = (current_supply as u128) * SCALE / (genesis_supply as u128);
+    let ratio_sq_e9 = (ratio_e9 * ratio_e9) / SCALE;
+    let raw_tail = ((requested_burn as u128) * ratio_sq_e9 / SCALE) as u64;
+    let max_burnable = current_supply.saturating_sub(INDESTRUCTIBLE_SEED);
+    let actual_burn = raw_tail.min(requested_burn).min(max_burnable);
+    let relay_redirect = requested_burn.saturating_sub(actual_burn);
+    (actual_burn, relay_redirect)
+}
+
 /// Constant-product AMM exact-input quote: `out = floor(amount_in * reserve_out / (reserve_in + amount_in))`.
 /// Rejects zero output or pool drainage.
 pub fn constant_product_out(
@@ -209,5 +257,36 @@ mod tests {
         assert_eq!(compute_halving_vested(locked, epoch * 3, epoch).unwrap(), (locked * 7) / 8);
         // Always strictly <= total_locked
         assert_eq!(compute_halving_vested(locked, epoch * 70, epoch).unwrap(), locked);
+    }
+
+    #[test]
+    fn test_satoshi_asymptotic_tail_burn_never_stalls_or_exhausts() {
+        let max_s = DCLONE_GENESIS_SUPPLY; // 21,000,000 DCLONE
+        let tail_10pct = DEFAULT_DCLONE_MIN_FLOOR; // 2,100,000 DCLONE
+        let req = 1_000_000u64; // 0.01 DCLONE = 1,000,000 cSat
+
+        // Above 10%: full burn executes
+        let (b0, r0) = compute_asymptotic_tail_burn(max_s, max_s, tail_10pct, req);
+        assert_eq!((b0, r0), (req, 0));
+
+        // Exactly at 10% (2.1M): drops 100x to 1% (10,000 cSat), 99% circulates to compute relay
+        let (b10, r10) = compute_asymptotic_tail_burn(tail_10pct, max_s, tail_10pct, req);
+        assert_eq!(b10, 10_000);
+        assert_eq!(r10, 990_000);
+
+        // At 5% (1.05M): drops 400x to 0.25% (2,500 cSat) — never dead-stops!
+        let (b5, r5) = compute_asymptotic_tail_burn(tail_10pct / 2, max_s, tail_10pct, req);
+        assert_eq!(b5, 2_500);
+        assert_eq!(r5, 997_500);
+
+        // At 1% (210k): drops 10,000x to 0.01% (100 cSat) — still micro-burning!
+        let (b1, r1) = compute_asymptotic_tail_burn(max_s / 100, max_s, tail_10pct, req);
+        assert_eq!(b1, 100);
+        assert_eq!(r1, 999_900);
+
+        // Strictly decreasing rate and never burns to zero
+        assert!(b0 > b10 && b10 > b5 && b5 > b1 && b1 > 0);
+        let (b_seed, r_seed) = compute_asymptotic_tail_burn(100_000_000, max_s, tail_10pct, req);
+        assert_eq!((b_seed, r_seed), (0, req));
     }
 }

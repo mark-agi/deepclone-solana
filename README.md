@@ -5,15 +5,15 @@
 <h1 align="center">MyDeepClone Protocol (<code>$DCLONE</code>)</h1>
 
 <p align="center">
-  <strong>Bitcoin-Grade Hard Scarcity Anchored to $10B Anthropic-Scale AI Compute on Solana</strong><br/>
-  21,000,000 Hard Cap · Mint &amp; Freeze Revoked · 50% BTC 4-Yr Halving Lock · 15-Cycle 5% → +1% Burn · 10% Floor · Permanent 50% Off Frontier AI
+  <strong>Bitcoin-Grade Hard Scarcity · Claude / GPT / Gemini 3-Model Freedom · Satoshi Asymptotic Tail on Solana</strong><br/>
+  21M Cap (2.1×10¹⁵ cSat) · Mint &amp; Freeze Revoked · 50% BTC 4-Yr Lock · $10B Compute Anchor · Final-10% Exponential Decay · Permanent 50% Off
 </p>
 
 <p align="center">
   <a href="https://mydeepclone.com"><strong>Official Platform (mydeepclone.com)</strong></a> ·
   <a href="https://mark-agi.github.io/deepclone-solana/"><strong>Live Interactive Workbench (Devnet)</strong></a> ·
   <a href="./CLAIM_AIRDROP.md"><strong>Claim Early Devnet Trial</strong></a> ·
-  <a href="./docs/WHITEPAPER_ZH_EN.md"><strong>Whitepaper v1.2 (中 / EN)</strong></a> ·
+  <a href="./docs/WHITEPAPER_ZH_EN.md"><strong>Whitepaper v1.3 (中 / EN)</strong></a> ·
   <a href="https://solscan.io/token/CaHDTtdH9Anphq7qPu6B7uF66pTGJnx1wPuMzFSFmLd2?cluster=devnet"><strong>Solscan Verified Token</strong></a>
 </p>
 
@@ -27,18 +27,16 @@
 
 Access to authentic human judgment, voice, and accumulated life wisdom becomes rarer as time moves forward—while frontier AI foundation models continuously grow stronger. **MyDeepClone Protocol (`$DCLONE`)** anchors real AI Clone usage on [mydeepclone.com](https://mydeepclone.com) to **immutable, Bitcoin-grade on-chain monetary rules** on Solana:
 
-- **Permanent 50% Discount**: Pay with `$DCLONE` for AI clone conversations, voice synthesis, and frontier AI calls at **50% off standard USDC rates**.
-- **Forward-Upgrading Frontier Model Utility**: Holding `$DCLONE` grants discounted access to today's top models (Anthropic Claude & Google Gemini series) and **automatically unlocks stronger next-generation models** as MyDeepClone upgrades—without token migration. *(Software utility upgrade only; never a financial return promise.)*
-- **Membership-Free Direct Access & Flexible Agent Creation**: Chat directly with **20+ public AI clones** with no monthly subscription wall. Core burn is anchored on **conversations**; publishing personal/public AI agents stays flexible at the app layer (can start **FREE `0`** during growth, with optional ~`10,000`-turn reference benchmark later).
-- **Bitcoin-Grade Hard Cap & Zero Admin Backdoors**:
-  - `21,000,000` fixed cap (`8` decimals — exact BTC satoshi precision).
-  - `InitializeProtocol` enforces on-chain that **`Mint Authority == None`** and **`Freeze Authority == None`**.
-  - Immutable Metaplex metadata (`name = MyDeepClone`, `symbol = DCLONE`, `isMutable = false`).
-- **50% Locked in BTC 4-Year Halving Vault PDA (NOT Burned)**: `10,500,000 $DCLONE` locked in a private-keyless Solana PDA releasing along Bitcoin's exact 4-year halving curve (`50% → 25% → 12.5% → ...`).
-- **\$10B Anthropic API Compute-Burn Anchor + Exact 15-Cycle `5% → +1%` Burn + `10%` Floor**:
-  - **Compute-Burn Anchor**: **`0.001575 $DCLONE` permanently burned per `\$1.00` Anthropic-equivalent retail API compute** (`0.0000315 $DCLONE` per `\$0.02` standard Sonnet deep conversation = `500B` turns; `0.0001575 $DCLONE` per `\$0.10` frontier Opus turn = `100B` turns). Reaching the `10%` floor genuinely requires **\$10,000,000,000 (100 亿美金)** of real AI compute consumption—impossible to drain cheaply at early prices!
-  - **Exact 15-Cycle Closure (`5% → +1%`)**: Every cumulative `5%` (`1,050,000 $DCLONE`) burned via real conversations triggers an extra `+1%` (`210,000 $DCLONE`) milestone burn from the protocol's dedicated `15%` (`3,150,000`) milestone reserve (never touching user wallets). `15 × (5% + 1%) = 75% usage + 15% milestone = 90%` (`18,900,000`) → lands cleanly on the immutable **`10%` (`2,100,000 $DCLONE`) unburnable hard floor**.
-- **Opt-In Small GitHub Trial Claim (Zero Spam)**: We never blast unsolicited airdrops. Friends and compliant early testers can self-serve request a small `50 $DCLONE` Devnet trial pack via **[CLAIM_AIRDROP.md](./CLAIM_AIRDROP.md)**.
+- **Free Choice of 3 Frontier Model Families Every Response**: Switch freely between **Anthropic Claude · OpenAI GPT · Google Gemini** in every conversation at **permanent 50% off standard USDC rates**—with **zero monthly subscription wall** across 20+ public clones.
+- **Forward-Upgrading Utility + `cSat` Micro-Precision (`8` Decimals)**: `1 $DCLONE = 100,000,000 cSat` (`2.1 × 10¹⁵` total units), matching Bitcoin Satoshi granularity so every single response settles cleanly at any future scale, and seamlessly upgrades as Claude/GPT/Gemini release stronger generations. *(Software utility only; never a financial return promise.)*
+- **Closed-Loop Sustainable Compute Relay**: User `$DCLONE` payments continuously circulate back to settle real Claude/GPT/Gemini API relay compute (`中转算力`) and creator revenue, guaranteeing healthy platform operations indefinitely.
+- **50% Locked in BTC 4-Year Halving Vault PDA (NOT Burned)**: `10,500,000 $DCLONE` locked in a private-keyless Solana PDA releasing on Bitcoin's exact 4-year halving schedule (`50% → 25% → 12.5% → ...`).
+- **Two-Era Deflation: Era 1 `\$10B` Compute Anchor + Era 2 Satoshi Asymptotic Final-10% Tail**:
+  - **Era 1 (`100% → 10%`, `21M → 2.1M`)**: Anchored at **`0.001575 $DCLONE` (`157,500 cSat`) burned per `\$1.00` retail API compute** (`~3,150 cSat` per `\$0.02` standard response = `500B` responses / **\$10B** real compute). Every `5%` (`1.05M`) usage burn triggers `+1%` (`210k`) from the dedicated `15%` protocol milestone reserve across **15 exact cycles** (`75% + 15% = 90%`).
+  - **Era 2 (`≤ 10%`, `≤ 2,100,000 $DCLONE` — Never Stops, Never Burns to Zero)**: Instead of freezing flat, supply enters a **Satoshi-style quadratic-asymptotic exponential decay tail** (`burn_tail = burn_base × (S / S_max)²`, verified in Rust `program/src/math.rs`):
+    - Immediately slows **100×** at `10%` (`99%+` circulates to compute relay & creators);
+    - `10% → 5%` requires **`\$133.3B`** more AI compute; `5% → 2.5%` requires **`\$266.7B`**; `1% → 0.1%` requires **`\$12T`**; approaching `0` requires **infinite (`∞`)** compute!
+- **Flexible Agent Publishing & Opt-In Devnet Trial Claim**: Core burn anchors on conversations; agent publishing stays flexible at the app layer (can start FREE `0`). Zero unsolicited airdrops—friends can self-serve claim `50 $DCLONE` on Devnet via **[CLAIM_AIRDROP.md](./CLAIM_AIRDROP.md)**.
 
 ---
 
@@ -61,20 +59,20 @@ deepclone-solana/
 ├── CLAIM_AIRDROP.md          # Opt-in self-serve Devnet trial claim guide (zero spam)
 ├── assets/                   # Official 1024x1024 Infinity (∞) Logo, Metaplex metadata.json & visuals
 ├── docs/
-│   ├── WHITEPAPER_ZH_EN.md   # Full Bilingual Whitepaper v1.2 ($10B Anthropic Compute Anchor)
+│   ├── WHITEPAPER_ZH_EN.md   # Full Bilingual Whitepaper v1.3 (Claude/GPT/Gemini + Satoshi Final-10% Tail)
 │   ├── SECURITY_AUDIT_REPORT.md
 │   ├── LEGAL_OPINION_PREP_MEMO.md
 │   └── GITHUB_AND_X_LAUNCH_KIT.md
-├── program/                  # Native Rust Solana SBF v3 Smart Contract (zero Anchor bloat, 190 KB)
+├── program/                  # Native Rust Solana SBF v3 Smart Contract (5/5 Rust math unit tests)
 ├── sdk/                      # Zero-bloat TypeScript Borsh SDK & exact math quotes
 ├── scripts/                  # Local validator tests, paced Devnet deployer, Metaplex minter, airdrop-friends.ts
-└── web/                      # Live Solana Devnet Scarcity Dashboard & Whitepaper v1.2 Showcase
+└── web/                      # Live Solana Devnet Scarcity Dashboard & Whitepaper v1.3 Showcase
 ```
 
 ## Build, Test & Verify Locally
 
 ```bash
-# 1. Rust unit tests (4/4: halving convergence, 4-yr BTC vault curve, 10% supply floor, AMM k-invariant)
+# 1. Rust unit tests (5/5: halving convergence, 4-yr BTC vault, 10% floor, AMM k-invariant, Satoshi asymptotic tail)
 cd program && cargo test -- --nocapture
 
 # 2. Compile SIMD-0500 compliant SBPF v3 bytecode

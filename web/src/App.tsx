@@ -734,7 +734,7 @@ export default function App() {
         </button>
         <button className={`tab ${tab === "whitepaper" ? "active" : ""}`} onClick={() => setTab("whitepaper")}>
           <ShieldCheck size={14} style={{ verticalAlign: -2, marginRight: 6 }} />
-          白皮书 v1.2 &amp; 百亿算力锚定展厅
+          白皮书 v1.3 &amp; 中本聪尾段展厅
         </button>
       </div>
 
@@ -1086,14 +1086,14 @@ export default function App() {
         </div>
       )}
 
-      {/* TAB 4: WHITEPAPER v1.2 & OFFICIAL VISUAL SHOWCASE */}
+      {/* TAB 4: WHITEPAPER v1.3 & OFFICIAL VISUAL SHOWCASE */}
       {tab === "whitepaper" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div className="grid-2">
             <div className="card">
               <div className="card-title">
-                <span>MyDeepClone ($DCLONE) 官方白皮书 v1.2 · 百亿美金算力总锚</span>
-                <span className="pill amber">50 / 30 / 10 / 10</span>
+                <span>MyDeepClone ($DCLONE) 白皮书 v1.3 · 三大模型 &amp; 渐近尾段</span>
+                <span className="pill amber">2.1×10¹⁵ cSat</span>
               </div>
               <div style={{ display: "flex", gap: 16, alignItems: "center", marginBottom: 16 }}>
                 <img
@@ -1124,10 +1124,8 @@ export default function App() {
                     </a>
                   </div>
                   <div className="muted" style={{ marginTop: 4, lineHeight: 1.55 }}>
-                    与顶级智慧对话的机会随时间越来越稀缺。$DCLONE 以比特币级 21,000,000 硬顶、
-                    <strong>100 亿美金 Anthropic API 算力消耗锚定</strong> 与
-                    <strong>前沿模型代际持续升级调用权</strong>（Claude / Gemini 持续免费升级），
-                    赋能合规区永久 5 折体验与免会员直聊 20+ 公开克隆体。
+                    每次响应均可自由切换 <strong>Claude / GPT / Gemini</strong> 三大旗舰模型并享永久 5 折。最小精度{" "}
+                    <code>1 cSat = 0.00000001 $DCLONE</code>（8 位小数），用户买币支付后主体持续回流<strong>中转算力闭环</strong>确保平台永续运转。
                   </div>
                 </div>
               </div>
@@ -1158,13 +1156,11 @@ export default function App() {
                   lineHeight: 1.65,
                 }}
               >
-                <strong style={{ color: "#fda4af" }}>v1.2 百亿美金算力总锚 × 15 轮精准闭环自毁（澄清：无 50% 自毁）：</strong>
+                <strong style={{ color: "#fda4af" }}>v1.3 两阶段中本聪通缩曲线（前 90% 百亿算力锚 × 最后 10% 渐近指数尾段）：</strong>
                 <br />
-                ① <strong>Anthropic API 100 亿美金总锚</strong>：每消耗 $1.00 官方 API 算力（用户 5 折实付 $0.50）永久销毁 <code>0.001575 $DCLONE</code>（标准深度对话约 <code>0.0000315</code> 枚，需 5,000 亿次对话才烧到底仓）；
+                ① <strong>前 90%（2,100 万 → 210 万）</strong>：锚定 100 亿美金官方 API 算力（每 $1 烧 <code>157,500 cSat</code>），每烧 5% 触发 +1% 里程碑自毁，恰好 15 轮到达 210 万切换线；
                 <br />
-                ② <strong>5% → +1% 恰好 15 轮收口</strong>：真实对话每累计烧掉 5%（105 万枚），专项储备追加销毁 1%（21 万枚），15 轮合计 75%+15%=90%（1,890 万枚），零余数精准收口；
-                <br />
-                ③ <strong>10% 防烧光硬地板（2,100,000 枚）</strong>：代码锁底永不烧空；智能体发布保持应用层弹性（早期可免费创建）。
+                ② <strong>最后 10%（≤ 210 万，永不停滞、永不烧穿）</strong>：自动切入 <code>Burn = Base × (S / S_max)²</code>，瞬间降速 100 倍（99%+ 回流中转循环），10%→5% 需 $1,333 亿、1%→0.1% 需 $12 万亿，趋近 0 需无穷大算力！
               </div>
             </div>
 
