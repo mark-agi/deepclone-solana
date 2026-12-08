@@ -1,0 +1,17 @@
+[package]
+name = "deepclone_factory"
+version = "0.1.0"
+edition = "2021"
+description = "DeepClone Solana Dual-Token Protocol ($DCLONE + AI Clone Token Factory with BTC-grade halving & hard supply floor)"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+borsh = { version = "1.5.1", features = ["derive"] }
+solana-program = "2.1.0"
+spl-token = { version = "7.0.0", features = ["no-entrypoint"] }
+thiserror = "1.0.69"

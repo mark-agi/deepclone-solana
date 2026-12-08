@@ -1,0 +1,8 @@
+.keys/
+target/
+test-ledger/
+live-local-ledger/
+node_modules/
+dist/
+.DS_Store
+*.log

@@ -1,0 +1,21 @@
+{
+  "name": "deepclone-solana",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p sdk/tsconfig.json --noEmit",
+    "test:local": "tsx scripts/test-local.ts",
+    "live:local": "tsx scripts/start-local-live.ts",
+    "deploy:devnet": "tsx scripts/deploy-and-verify.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.95.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
