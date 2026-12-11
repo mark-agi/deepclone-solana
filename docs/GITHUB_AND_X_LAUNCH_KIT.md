@@ -43,10 +43,10 @@
 > 🔥 **Era 1 (`21M → 2.1M`)**: `0.001575 $DCLONE` (`157,500 cSat`) burned per `$1` API usage (~500B responses / **$10B** compute). Every `5%` burned triggers `+1%` from protocol reserve across **15 exact cycles** (`90%`).
 > ♾️ **Era 2 (Final `10%`, `≤ 2.1M`)**: Enters `Burn = Base × (S / S_max)²` — brakes **100×** immediately (`99%+` circulates to compute relays), takes **$133.3B** for `10%→5%`, **$12T** for `1%→0.1%`, and **∞** to hit zero!
 
-### Tweet 4 (Opt-In Early Trial Claim + Transparent 50/30/10/10 Allocation)
+### Tweet 4 (Wave-1 `0.05%` Opt-In Trial Claim + Transparent 50/30/10/10 Allocation)
 > 4/ Zero spam. No unsolicited airdrops.
 >
-> Friends & compliant early builders can voluntarily request a small **`50 $DCLONE` Devnet trial pack** directly on GitHub:
+> Wave-1 opens just **`0.05%` (`10,500 $DCLONE`)** on GitHub for friends & compliant early builders to voluntarily claim **`1 $DCLONE` (`≈ 50` multi-model AI conversations)**:
 > 👉 https://github.com/mark-agi/deepclone-solana/blob/main/CLAIM_AIRDROP.md
 >
 > Target Mainnet Allocation:
@@ -78,3 +78,19 @@
 > - **最后 10% 中本聪渐近指数尾段**：到达 `210 万` 枚后不死停，自动切入 `Burn = Base × (S/S_max)²` 指数级慢燃（瞬间降速 100 倍、`99%+` 回流中转循环，`10%→5%` 需 `\$1,333 亿` 算力，`1%→0.1%` 需 `\$12 万亿`），永不停滞、永不烧穿！
 >
 > 官网：https://mydeepclone.com ｜ 开源仓库：https://github.com/mark-agi/deepclone-solana ｜ 公网工作台：https://mark-agi.github.io/deepclone-solana/
+
+---
+
+## 四、创始人个人 X 号带评论转发（Quote Tweet · 冷启动引流最猛）
+
+官号发完上方 5 条英文主串推后，立刻用你的**个人 X 号（老号权重高、有真人背书）** Quote Tweet 官号的第 1 条推文，二选一直接贴：
+
+### 英文版（面向全球 AI / Solana 开发者与投资人）
+> Built **MyDeepClone (`$DCLONE`)** on @solana because access to real human wisdom gets scarcer every year—while AI models keep getting stronger.
+>
+> Pay with `$DCLONE` to freely switch between Claude, GPT & Gemini at **permanent 50% off**, zero monthly subscription. Full Rust SBF v3 contract + Whitepaper v1.3 are live on GitHub, with a tiny `0.05%` Wave-1 Devnet pool open (50 chats per early tester). Come break it 👇
+
+### 中文版（适合你个人号同步转发给华语/海外圈朋友）
+> 熬了好几个通宵，把 **MyDeepClone (`$DCLONE`)** 协议的原生 Rust 合约、中本聪渐近尾段通缩模型和白皮书全开源上链了 ∞
+>
+> 核心就一件事：不想被月卡会员卡死的人，在合规区绑上钱包就能用 `$DCLONE` 永久 5 折自由切换 Claude / GPT / Gemini 聊 20+ 公开 AI 克隆体。GitHub 首轮先克制放出 `0.05%` 体验池（每人约 50 次对话），欢迎朋友自愿来试 👇
